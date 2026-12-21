@@ -59,6 +59,8 @@ useHead(() => ({ title: movie.value ? `${movie.value.title} — CINEMORA` : 'CIN
       </div>
     </section>
 
+    <WhereToWatch :movie-id="movie.id" />
+
     <section v-if="data?.credits?.cast.length" class="mx-auto max-w-7xl px-4 py-6">
       <h2 class="mb-4 text-xl font-semibold">Cast</h2>
       <div class="-mx-4 flex gap-4 overflow-x-auto px-4 pb-2 [scrollbar-width:thin]">

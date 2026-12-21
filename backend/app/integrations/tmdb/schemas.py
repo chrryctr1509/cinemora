@@ -139,3 +139,30 @@ class PersonCredits(_Model):
     id: int
     cast: list[PersonCredit] = Field(default_factory=list)
     crew: list[PersonCredit] = Field(default_factory=list)
+
+
+class WatchProvider(_Model):
+    provider_id: int
+    provider_name: str
+    logo_path: str | None = None
+    display_priority: int = 0
+
+
+class WatchRegion(_Model):
+    link: str | None = None
+    flatrate: list[WatchProvider] = Field(default_factory=list)
+    free: list[WatchProvider] = Field(default_factory=list)
+    ads: list[WatchProvider] = Field(default_factory=list)
+    rent: list[WatchProvider] = Field(default_factory=list)
+    buy: list[WatchProvider] = Field(default_factory=list)
+
+
+class WatchProvidersRaw(_Model):
+    id: int
+    results: dict[str, WatchRegion] = Field(default_factory=dict)
+
+
+class WatchProviders(WatchRegion):
+    """Availability for one region. Data is provided by JustWatch via TMDB."""
+
+    region: str

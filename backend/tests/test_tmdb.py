@@ -127,3 +127,36 @@ def test_missing_token_gives_auth_error(cache):
         assert r.json()["error"]["code"] == "TMDB_INVALID_CREDENTIALS"
     finally:
         app.dependency_overrides.clear()
+
+
+def _prov(pid, name, prio):
+    return {"provider_id": pid, "provider_name": name, "logo_path": f"/{pid}.jpg", "display_priority": prio}
+
+
+@respx.mock
+def test_watch_providers_region_filter_and_priority_sort(client):
+    respx.get(f"{BASE}/movie/1/watch/providers").mock(return_value=httpx.Response(200, json={"id": 1, "results": {
+        "ID": {"link": "https://tmdb/ID", "flatrate": [_prov(2, "B", 9), _prov(1, "A", 1)], "rent": [_prov(3, "C", 1)]},
+        "US": {"link": "https://tmdb/US", "flatrate": [_prov(9, "Z", 1)]},
+    }}))
+    d = client.get("/api/movies/1/watch-providers").json()["data"]  # default region is ID
+    assert d["region"] == "ID" and d["link"] == "https://tmdb/ID"
+    assert [p["provider_name"] for p in d["flatrate"]] == ["A", "B"]
+    assert [p["provider_name"] for p in d["rent"]] == ["C"]
+    assert d["buy"] == [] and d["free"] == []
+    us = client.get("/api/movies/1/watch-providers?region=us").json()["data"]
+    assert us["region"] == "US" and us["flatrate"][0]["provider_name"] == "Z"
+
+
+@respx.mock
+def test_watch_providers_unavailable_region_is_empty_not_error(client):
+    respx.get(f"{BASE}/movie/1/watch/providers").mock(return_value=httpx.Response(200, json={"id": 1, "results": {}}))
+    r = client.get("/api/movies/1/watch-providers?region=ID")
+    assert r.status_code == 200
+    d = r.json()["data"]
+    assert d["link"] is None and d["flatrate"] == [] and d["rent"] == []
+
+
+@pytest.mark.parametrize("region", ["IDN", "1", "I-", ""])
+def test_watch_providers_rejects_bad_region(client, region):
+    assert client.get(f"/api/movies/1/watch-providers?region={region}").status_code == 422

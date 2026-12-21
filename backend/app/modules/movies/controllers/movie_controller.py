@@ -102,6 +102,16 @@ async def videos(movie_id: int, svc: Svc):
     return success_body("Videos retrieved successfully", await svc.videos(movie_id))
 
 
+@router.get("/{movie_id}/watch-providers")
+async def watch_providers(
+    movie_id: int,
+    svc: Svc,
+    region: Annotated[str, Query(pattern=r"^[A-Za-z]{2}$")] = "ID",
+):
+    data = await svc.watch_providers(movie_id, region.upper())
+    return success_body("Watch providers retrieved successfully", data)
+
+
 @router.get("/{movie_id}/recommendations")
 async def recommendations(movie_id: int, svc: Svc, page: Page = 1):
     return _list("Recommendations retrieved successfully", await svc.recommendations(movie_id, page))

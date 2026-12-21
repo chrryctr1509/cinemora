@@ -33,6 +33,15 @@ useHead({ title: 'About & Credits — CINEMORA' })
     </section>
 
     <section class="mt-8">
+      <h2 class="text-xl font-semibold">Streaming availability</h2>
+      <p class="mt-2 text-sm leading-relaxed text-zinc-300">
+        "Where to Watch" data is provided by
+        <a href="https://www.justwatch.com" target="_blank" rel="noopener noreferrer" class="text-crimson-400 underline">JustWatch</a>
+        via TMDB. CINEMORA links to legal services only and does not host or stream any video.
+      </p>
+    </section>
+
+    <section class="mt-8">
       <h2 class="text-xl font-semibold">Trailers</h2>
       <p class="mt-2 text-sm leading-relaxed text-zinc-300">Trailers are embedded from YouTube through its official player.</p>
     </section>

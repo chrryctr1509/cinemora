@@ -6,6 +6,9 @@ from app.integrations.tmdb.schemas import (
     MovieSummary,
     MultiResult,
     Videos,
+    WatchProviders,
+    WatchProvidersRaw,
+    WatchRegion,
 )
 from app.integrations.tmdb.service import TMDBService
 
@@ -61,3 +64,18 @@ class MovieService:
 
     async def similar(self, movie_id: int, page: int):
         return await self._tmdb.get_page(f"/movie/{movie_id}/similar", MovieSummary, {"page": page})
+
+    async def watch_providers(self, movie_id: int, region: str) -> WatchProviders:
+        """Where a movie can legally be watched in one region (JustWatch data via TMDB)."""
+        raw = await self._tmdb.get(f"/movie/{movie_id}/watch/providers", WatchProvidersRaw)
+        data = raw.results.get(region, WatchRegion())
+        by_priority = lambda ps: sorted(ps, key=lambda p: p.display_priority)  # noqa: E731
+        return WatchProviders(
+            region=region,
+            link=data.link,
+            flatrate=by_priority(data.flatrate),
+            free=by_priority(data.free),
+            ads=by_priority(data.ads),
+            rent=by_priority(data.rent),
+            buy=by_priority(data.buy),
+        )

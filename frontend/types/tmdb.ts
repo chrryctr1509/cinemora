@@ -52,3 +52,14 @@ export interface Video { id: string; key: string; name: string; site: string; ty
 export interface Videos { id: number; results: Video[] }
 
 export interface PageMeta { page: number; total_pages: number; total_results: number }
+
+export interface WatchProvider { provider_id: number; provider_name: string; logo_path: string | null; display_priority: number }
+export interface WatchProviders {
+  region: string
+  link: string | null
+  flatrate: WatchProvider[]
+  free: WatchProvider[]
+  ads: WatchProvider[]
+  rent: WatchProvider[]
+  buy: WatchProvider[]
+}
