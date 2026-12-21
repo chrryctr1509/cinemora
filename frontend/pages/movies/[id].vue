@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Star, Clock, Calendar } from 'lucide-vue-next'
-import type { Credits, MovieDetail, MovieSummary, Videos } from '~/types/tmdb'
+import { Play } from 'lucide-vue-next'
+import type { Credits, LibraryItem, MovieDetail, MovieSummary, Videos } from '~/types/tmdb'
 
 const api = useApi()
 const route = useRoute()
@@ -8,12 +9,13 @@ const id = computed(() => Number(route.params.id))
 if (!Number.isInteger(id.value) || id.value <= 0) throw createError({ statusCode: 404, statusMessage: 'Movie not found' })
 
 const { data, error, refresh } = await useAsyncData(`movie-${id.value}`, async () => {
-  const [detail, credits, videos] = await Promise.all([
+  const [detail, credits, videos, free] = await Promise.all([
     api.get<MovieDetail>(`/movies/${id.value}`),
     api.get<Credits>(`/movies/${id.value}/credits`).catch(() => null),
     api.get<Videos>(`/movies/${id.value}/videos`).catch(() => null),
+    api.get<LibraryItem>(`/library/by-tmdb/${id.value}`).catch(() => null), // 404 = not in free library
   ])
-  return { movie: detail.data, credits: credits?.data ?? null, videos: videos?.data.results ?? [] }
+  return { movie: detail.data, credits: credits?.data ?? null, videos: videos?.data.results ?? [], free: free?.data ?? null }
 })
 
 if (error.value && (error.value as { statusCode?: number }).statusCode === 404) {
@@ -49,6 +51,9 @@ useHead(() => ({ title: movie.value ? `${movie.value.title} — CINEMORA` : 'CIN
           <div class="mt-4 flex flex-wrap gap-2">
             <NuxtLink v-for="g in movie.genres" :key="g.id" :to="{ path: '/discover', query: { genre: g.id } }" class="rounded-full border border-white/15 px-3 py-1 text-xs hover:border-crimson-500">{{ g.name }}</NuxtLink>
           </div>
+          <NuxtLink v-if="data?.free" :to="`/watch/${data.free.slug}`" class="mt-5 inline-flex items-center gap-2 rounded-md bg-crimson-600 px-5 py-2.5 text-sm font-semibold transition hover:bg-crimson-500">
+            <Play class="h-4 w-4 fill-white" /> Watch free
+          </NuxtLink>
           <h2 class="mt-6 text-lg font-semibold">Overview</h2>
           <p class="mt-1 max-w-3xl leading-relaxed text-zinc-300">{{ movie.overview || 'No overview available.' }}</p>
           <dl class="mt-5 grid max-w-3xl grid-cols-1 gap-3 text-sm sm:grid-cols-2">

@@ -25,4 +25,14 @@ export function watchGroups(p: WatchProviders | null | undefined): WatchGroup[] 
 }
 
 export const isValidRegion = (code: unknown): code is string =>
-  typeof code === 'string' && REGIONS.some((r) => r.code === code)
+  typeof code === 'string' && /^[A-Z]{2}$/.test(code)
+
+export function regionName(code: string): string {
+  const known = REGIONS.find((r) => r.code === code)
+  if (known) return known.label
+  try {
+    return new Intl.DisplayNames(['en'], { type: 'region' }).of(code) ?? code
+  } catch {
+    return code
+  }
+}

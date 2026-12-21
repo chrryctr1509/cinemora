@@ -11,6 +11,7 @@ from app.core.database import engine
 from app.core.exceptions import register_exception_handlers
 from app.integrations.tmdb import client as tmdb_client
 from app.modules.genres.controllers.genre_controller import router as genres_router
+from app.modules.library.controllers.library_controller import router as library_router
 from app.modules.movies.controllers.movie_controller import router as movies_router
 from app.modules.people.controllers.people_controller import router as people_router
 from app.modules.tv.controllers.tv_controller import router as tv_router
@@ -40,7 +41,7 @@ def create_app() -> FastAPI:
     )
     register_exception_handlers(app)
 
-    for r in (movies_router, genres_router, tv_router, people_router):
+    for r in (movies_router, genres_router, tv_router, people_router, library_router):
         app.include_router(r, prefix="/api")
 
     @app.get("/api/health", tags=["system"])

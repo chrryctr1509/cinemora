@@ -6,6 +6,7 @@ const links = [
   { to: '/movies', label: 'Movies' },
   { to: '/tv', label: 'TV Series' },
   { to: '/discover', label: 'Discover' },
+  { to: '/watch', label: 'Free to Watch' },
 ]
 const route = useRoute()
 const open = ref(false)

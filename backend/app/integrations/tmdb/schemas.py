@@ -166,3 +166,4 @@ class WatchProviders(WatchRegion):
     """Availability for one region. Data is provided by JustWatch via TMDB."""
 
     region: str
+    available_regions: list[str] = Field(default_factory=list)

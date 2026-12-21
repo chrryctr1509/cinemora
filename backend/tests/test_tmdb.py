@@ -160,3 +160,14 @@ def test_watch_providers_unavailable_region_is_empty_not_error(client):
 @pytest.mark.parametrize("region", ["IDN", "1", "I-", ""])
 def test_watch_providers_rejects_bad_region(client, region):
     assert client.get(f"/api/movies/1/watch-providers?region={region}").status_code == 422
+
+
+@respx.mock
+def test_watch_providers_lists_other_regions_with_options(client):
+    respx.get(f"{BASE}/movie/1/watch/providers").mock(return_value=httpx.Response(200, json={"id": 1, "results": {
+        "US": {"flatrate": [_prov(1, "A", 1)]},
+        "GB": {"link": "x"},  # region entry with no providers must not be listed
+        "AU": {"rent": [_prov(2, "B", 1)]},
+    }}))
+    d = client.get("/api/movies/1/watch-providers?region=ID").json()["data"]
+    assert d["flatrate"] == [] and d["available_regions"] == ["AU", "US"]

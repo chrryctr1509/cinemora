@@ -48,3 +48,27 @@ describe('Pagination', () => {
     expect(text).toContain('500')
   })
 })
+
+import WatchCard from '~/components/movies/WatchCard.vue'
+
+describe('WatchCard', () => {
+  const item = {
+    slug: 'sintel', tmdb_id: 45745, title: 'Sintel', embed_url: 'https://x', credit: 'c',
+    license: { name: 'CC BY 3.0', url: 'https://creativecommons.org/licenses/by/3.0/' },
+    source: { provider: 'youtube' as const, id: 'abc' },
+    movie: { id: 45745, title: 'Sintel', overview: null, poster_path: '/s.jpg', backdrop_path: null, release_date: '2010-09-27', vote_average: 7, vote_count: 1, popularity: 1, genre_ids: [] },
+  }
+  it('links to the player, shows license and year', () => {
+    const w = mount(WatchCard, { props: { item }, global: { stubs: { NuxtLink } } })
+    expect(w.find('a').attributes('href')).toBe('/watch/sintel')
+    expect(w.text()).toContain('Sintel')
+    expect(w.text()).toContain('2010')
+    expect(w.text()).toContain('CC BY 3.0')
+    expect(w.text()).toContain('Free')
+  })
+  it('still renders when TMDB metadata is missing', () => {
+    const w = mount(WatchCard, { props: { item: { ...item, movie: null } }, global: { stubs: { NuxtLink } } })
+    expect(w.text()).toContain('Sintel')
+    expect(w.find('[role=img]').exists()).toBe(true)
+  })
+})

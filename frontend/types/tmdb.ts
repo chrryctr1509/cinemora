@@ -56,10 +56,22 @@ export interface PageMeta { page: number; total_pages: number; total_results: nu
 export interface WatchProvider { provider_id: number; provider_name: string; logo_path: string | null; display_priority: number }
 export interface WatchProviders {
   region: string
+  available_regions: string[]
   link: string | null
   flatrate: WatchProvider[]
   free: WatchProvider[]
   ads: WatchProvider[]
   rent: WatchProvider[]
   buy: WatchProvider[]
+}
+
+export interface LibraryItem {
+  slug: string
+  tmdb_id: number
+  title: string
+  embed_url: string
+  credit: string
+  license: { name: string; url: string }
+  source: { provider: 'youtube' | 'archive'; id: string }
+  movie: MovieSummary | null
 }

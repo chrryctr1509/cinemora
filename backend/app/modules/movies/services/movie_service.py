@@ -72,6 +72,7 @@ class MovieService:
         by_priority = lambda ps: sorted(ps, key=lambda p: p.display_priority)  # noqa: E731
         return WatchProviders(
             region=region,
+            available_regions=sorted(code for code, r in raw.results.items() if r.flatrate or r.free or r.ads or r.rent or r.buy),
             link=data.link,
             flatrate=by_priority(data.flatrate),
             free=by_priority(data.free),
