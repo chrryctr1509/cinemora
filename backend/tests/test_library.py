@@ -19,19 +19,28 @@ def test_shipped_catalog_is_valid_unique_and_licensed():
     entries = load_catalog()
     assert len(entries) >= 5
     assert all(e.license.url.startswith("https://") and e.license.name for e in entries)
-    assert all(e.embed_url.startswith(("https://www.youtube-nocookie.com/embed/", "https://archive.org/embed/")) for e in entries)
+    for e in entries:  # every title is playable exactly one way
+        assert (e.embed_url is None) != (e.media_url is None)
+        assert (e.embed_url or e.media_url).startswith(("https://www.youtube-nocookie.com/embed/", "https://archive.org/download/"))
 
 
 def test_embed_urls_are_built_server_side_per_provider():
     assert CatalogEntry(**_entry()).embed_url == "https://www.youtube-nocookie.com/embed/abc_DEF-123?rel=0"
-    a = CatalogEntry(**_entry(source={"provider": "archive", "id": "Some_Item-1"}))
-    assert a.embed_url == "https://archive.org/embed/Some_Item-1"
+    assert CatalogEntry(**_entry()).media_url is None
+    a = CatalogEntry(**_entry(source={"provider": "archive", "id": "Some_Item-1", "file": "My Film (1922).mp4"}))
+    assert a.embed_url is None
+    assert a.media_url == "https://archive.org/download/Some_Item-1/My%20Film%20%281922%29.mp4"
+    assert a.source_url == "https://archive.org/details/Some_Item-1"
 
 
 @pytest.mark.parametrize("bad", [
     {"source": {"provider": "youtube", "id": "x/../evil"}},
     {"source": {"provider": "youtube", "id": "a b"}},
     {"source": {"provider": "vimeo", "id": "abc"}},
+    {"source": {"provider": "archive", "id": "ok"}},  # archive needs a file
+    {"source": {"provider": "youtube", "id": "ok", "file": "a.mp4"}},  # youtube must not have one
+    {"source": {"provider": "archive", "id": "ok", "file": "../../etc/passwd"}},
+    {"source": {"provider": "archive", "id": "ok", "file": "x.exe"}},
     {"license": {"name": "n", "url": "http://insecure"}},
     {"slug": "Bad Slug"},
     {"unexpected": 1},
@@ -53,6 +62,8 @@ def test_list_merges_tmdb_metadata(client):
     assert body["meta"]["total_results"] == len(body["data"]) >= 5
     first = body["data"][0]
     assert first["embed_url"].startswith("https://") and first["movie"]["poster_path"] == "/p.jpg"
+    nosferatu = next(i for i in body["data"] if i["slug"] == "nosferatu-1922")
+    assert nosferatu["embed_url"] is None and nosferatu["media_url"].endswith("/Nosferatu%20%281922%29.mp4")
     assert first["license"]["name"]
 
 

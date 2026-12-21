@@ -1,8 +1,9 @@
 import json
 from pathlib import Path
 from typing import Literal
+from urllib.parse import quote
 
-from pydantic import BaseModel, ConfigDict, Field, computed_field
+from pydantic import BaseModel, ConfigDict, Field, computed_field, model_validator
 
 from app.integrations.tmdb.schemas import MovieSummary
 
@@ -13,6 +14,14 @@ _ID = r"^[A-Za-z0-9_\-.]+$"  # source ids go into embed URLs, so keep them stric
 class Source(BaseModel):
     provider: Literal["youtube", "archive"]
     id: str = Field(pattern=_ID, max_length=100)
+    # Archive.org only: the MP4 file inside the item, played with our own <video> player.
+    file: str | None = Field(default=None, pattern=r"^[\w .()\-]+\.(mp4|webm|ogv)$", max_length=150)
+
+    @model_validator(mode="after")
+    def _file_matches_provider(self):
+        if (self.provider == "archive") != (self.file is not None):
+            raise ValueError("'file' is required for archive sources and not allowed for youtube")
+        return self
 
 
 class License(BaseModel):
@@ -34,10 +43,26 @@ class CatalogEntry(BaseModel):
 
     @computed_field  # type: ignore[prop-decorator]
     @property
-    def embed_url(self) -> str:
+    def embed_url(self) -> str | None:
+        """Iframe player (YouTube). None when we play the file ourselves."""
         if self.source.provider == "youtube":
             return f"https://www.youtube-nocookie.com/embed/{self.source.id}?rel=0"
-        return f"https://archive.org/embed/{self.source.id}"
+        return None
+
+    @computed_field  # type: ignore[prop-decorator]
+    @property
+    def media_url(self) -> str | None:
+        """Direct video file for the HTML5 player (Internet Archive)."""
+        if self.source.provider == "archive" and self.source.file:
+            return f"https://archive.org/download/{self.source.id}/{quote(self.source.file)}"
+        return None
+
+    @computed_field  # type: ignore[prop-decorator]
+    @property
+    def source_url(self) -> str:
+        if self.source.provider == "youtube":
+            return f"https://www.youtube.com/watch?v={self.source.id}"
+        return f"https://archive.org/details/{self.source.id}"
 
 
 class LibraryItem(CatalogEntry):

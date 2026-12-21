@@ -21,7 +21,7 @@ class LibraryService:
         except AppError:
             # Streaming must keep working even if TMDB metadata is unavailable.
             logger.warning("TMDB metadata unavailable for library item %s", entry.slug)
-        return LibraryItem(**entry.model_dump(exclude={"embed_url"}), movie=movie)
+        return LibraryItem(**entry.model_dump(exclude={"embed_url", "media_url", "source_url"}), movie=movie)
 
     async def list(self) -> list[LibraryItem]:
         return list(await asyncio.gather(*(self._enrich(e) for e in self._entries)))

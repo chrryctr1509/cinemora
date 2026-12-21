@@ -69,9 +69,11 @@ export interface LibraryItem {
   slug: string
   tmdb_id: number
   title: string
-  embed_url: string
+  embed_url: string | null
+  media_url: string | null
+  source_url: string
   credit: string
   license: { name: string; url: string }
-  source: { provider: 'youtube' | 'archive'; id: string }
+  source: { provider: 'youtube' | 'archive'; id: string; file: string | null }
   movie: MovieSummary | null
 }
