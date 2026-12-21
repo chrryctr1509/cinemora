@@ -1,0 +1,43 @@
+from functools import lru_cache
+
+from pydantic import Field
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+
+    app_name: str = "CINEMORA"
+    environment: str = "development"
+    debug: bool = False
+    log_level: str = "INFO"
+
+    # TMDB (token is server-side only, never sent to the browser)
+    tmdb_access_token: str = ""
+    tmdb_base_url: str = "https://api.themoviedb.org/3"
+    tmdb_timeout_seconds: float = 10.0
+
+    # Database
+    database_url: str = "mysql+pymysql://cinemora:cinemora@localhost:3306/cinemora"
+
+    # Redis
+    redis_url: str = "redis://localhost:6379/0"
+    cache_ttl_seconds: int = 600
+
+    # Auth
+    jwt_secret_key: str = Field(default="change-me", min_length=8)
+    jwt_algorithm: str = "HS256"
+    access_token_expire_minutes: int = 15
+    refresh_token_expire_days: int = 7
+
+    # CORS (comma separated)
+    cors_origins: str = "http://localhost:3000"
+
+    @property
+    def cors_origin_list(self) -> list[str]:
+        return [o.strip() for o in self.cors_origins.split(",") if o.strip()]
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()
