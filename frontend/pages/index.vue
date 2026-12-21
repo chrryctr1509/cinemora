@@ -15,6 +15,7 @@ useHead({ title: 'CINEMORA — Discover movies' })
     <div v-else class="h-[62vh] min-h-[420px] animate-pulse bg-ink-800" />
 
     <div class="pb-10 pt-4">
+      <WatchRow />
       <MovieRow title="Trending This Week" path="/movies/trending" :query="{ window: 'week' }" />
       <MovieRow title="Popular Movies" path="/movies/popular" see-all="/movies?category=popular" />
       <MovieRow title="Top Rated" path="/movies/top-rated" see-all="/movies?category=top-rated" />
