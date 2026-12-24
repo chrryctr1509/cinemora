@@ -1,30 +1,13 @@
 <script setup lang="ts">
-import type { TVSummary } from '~/types/tmdb'
+import type { FilmSummary } from '~/types/film'
 
-const tabs = [{ key: 'popular', label: 'Popular' }, { key: 'top-rated', label: 'Top Rated' }] as const
-const route = useRoute()
-const router = useRouter()
-const category = computed(() => tabs.find((t) => t.key === route.query.category)?.key ?? 'popular')
-const page = computed(() => Math.max(1, Number(route.query.page) || 1))
-
-const { items, meta, pending, error, refresh } = useApiList<TVSummary>(
-  'tv-list', () => `/tv/${category.value}`, () => ({ page: page.value }),
-)
-const go = (q: Record<string, string | number>) => router.push({ query: { ...route.query, ...q } })
+const { items, pending, error, refresh } = useApiList<FilmSummary>('tv-list', '/tv/popular')
 useHead({ title: 'TV Series — CINEMORA' })
 </script>
 
 <template>
   <div class="mx-auto max-w-7xl px-4 py-8">
-    <h1 class="text-3xl font-bold">TV Series</h1>
-    <div class="mt-4 flex gap-2" role="tablist">
-      <button v-for="t in tabs" :key="t.key" type="button" role="tab" :aria-selected="category === t.key" class="rounded-full border px-4 py-1.5 text-sm transition" :class="category === t.key ? 'border-crimson-500 bg-crimson-600' : 'border-white/10 hover:border-crimson-500'" @click="go({ category: t.key, page: 1 })">
-        {{ t.label }}
-      </button>
-    </div>
-    <div class="mt-6">
-      <MovieGrid :items="items" :pending="pending" :error="error" empty-title="No series found" @retry="refresh()" />
-      <Pagination v-if="meta" :page="meta.page" :total-pages="meta.total_pages" @change="go({ page: $event })" />
-    </div>
+    <h1 class="text-3xl font-bold">Popular TV Series</h1>
+    <MovieGrid class="mt-6" :items="items" :pending="pending" :error="error" empty-title="No series found" @retry="refresh()" />
   </div>
 </template>

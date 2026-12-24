@@ -1,5 +1,5 @@
 import type { ApiResponse } from '~/types/api'
-import type { PageMeta } from '~/types/tmdb'
+import type { PageMeta } from '~/types/film'
 
 /**
  * Reactive list fetch with loading + error state; refetches when path/query/enabled change.

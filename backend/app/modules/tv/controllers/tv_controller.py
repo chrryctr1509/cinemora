@@ -1,41 +1,32 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, Path
 
-from app.core.dependencies import get_tmdb_service
-from app.integrations.tmdb.schemas import Credits, TVDetail, TVSummary, Videos
-from app.integrations.tmdb.service import TMDBService
+from app.core.dependencies import get_yanz_service
+from app.integrations.yanz.service import YanzService
 from app.utils.responses import success_body
 
 router = APIRouter(prefix="/tv", tags=["tv"])
-Page = Annotated[int, Query(ge=1, le=500)]
-Tmdb = Annotated[TMDBService, Depends(get_tmdb_service)]
+Yanz = Annotated[YanzService, Depends(get_yanz_service)]
+SeriesId = Annotated[int, Path(ge=1)]
 
 
 @router.get("/popular")
-async def popular(tmdb: Tmdb, page: Page = 1):
-    items, meta = await tmdb.get_page("/tv/popular", TVSummary, {"page": page})
-    return success_body("Popular TV series retrieved successfully", items, meta)
-
-
-@router.get("/top-rated")
-async def top_rated(tmdb: Tmdb, page: Page = 1):
-    items, meta = await tmdb.get_page("/tv/top_rated", TVSummary, {"page": page})
-    return success_body("Top rated TV series retrieved successfully", items, meta)
+async def popular(yanz: Yanz):
+    return success_body("Popular TV series retrieved successfully", await yanz.popular("tv"))
 
 
 @router.get("/{series_id}")
-async def detail(series_id: int, tmdb: Tmdb):
-    return success_body("TV series retrieved successfully", await tmdb.get(f"/tv/{series_id}", TVDetail))
+async def detail(series_id: SeriesId, yanz: Yanz):
+    return success_body("TV series retrieved successfully", await yanz.detail("tv", series_id))
 
 
-@router.get("/{series_id}/credits")
-async def credits(series_id: int, tmdb: Tmdb):
-    return success_body("Credits retrieved successfully", await tmdb.get(f"/tv/{series_id}/credits", Credits))
+@router.get("/{series_id}/recommendations")
+async def recommendations(series_id: SeriesId, yanz: Yanz):
+    items = await yanz.recommendations("tv", series_id)
+    return success_body("Recommendations retrieved successfully", items)
 
 
-@router.get("/{series_id}/videos")
-async def videos(series_id: int, tmdb: Tmdb):
-    data = await tmdb.get(f"/tv/{series_id}/videos", Videos)
-    data.results = [v for v in data.results if v.site == "YouTube"]
-    return success_body("Videos retrieved successfully", data)
+@router.get("/{series_id}/seasons/{season}")
+async def season(series_id: SeriesId, season: Annotated[int, Path(ge=0, le=200)], yanz: Yanz):
+    return success_body("Season retrieved successfully", await yanz.season(series_id, season))

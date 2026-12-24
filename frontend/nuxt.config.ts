@@ -1,4 +1,4 @@
-// The browser only ever talks to our FastAPI backend; the TMDB token never reaches the client.
+// The browser only ever talks to our FastAPI backend; the film API key never reaches the client.
 export default defineNuxtConfig({
   compatibilityDate: '2024-11-01',
   devtools: { enabled: false },

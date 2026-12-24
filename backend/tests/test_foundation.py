@@ -22,5 +22,5 @@ def test_unknown_route_uses_error_envelope():
     assert body == {"success": False, "message": "Not Found", "error": {"code": "NOT_FOUND"}}
 
 
-def test_health_does_not_leak_token():
-    assert "tmdb_access_token" not in client.get("/api/health").text
+def test_health_does_not_leak_key():
+    assert "yanz_api_key" not in client.get("/api/health").text

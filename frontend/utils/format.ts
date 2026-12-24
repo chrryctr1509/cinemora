@@ -1,13 +1,7 @@
-export function formatYear(date: string | null | undefined): string {
-  return date && date.length >= 4 ? date.slice(0, 4) : ''
-}
+import type { FilmSummary } from '~/types/film'
 
-export function formatDate(date: string | null | undefined): string {
-  if (!date) return 'TBA'
-  const d = new Date(`${date}T00:00:00Z`)
-  if (Number.isNaN(d.getTime())) return 'TBA'
-  return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })
-}
+export const filmHref = (film: Pick<FilmSummary, 'id' | 'type'>): string =>
+  `/${film.type === 'tv' ? 'tv' : 'movies'}/${film.id}`
 
 export function formatRuntime(minutes: number | null | undefined): string {
   if (!minutes || minutes <= 0) return ''

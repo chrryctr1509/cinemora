@@ -1,103 +1,96 @@
 [
   {
     "slug": "big-buck-bunny",
-    "tmdb_id": 10378,
+    "film_id": 10378,
     "title": "Big Buck Bunny",
     "source": {
       "provider": "youtube",
       "id": "aqz-KE-bpKQ"
     },
-    "license": {
-      "name": "CC BY 3.0",
-      "url": "https://creativecommons.org/licenses/by/3.0/"
-    },
-    "credit": "(c) Blender Foundation | peach.blender.org"
+    "credit": "(c) Blender Foundation | peach.blender.org",
+    "year": 2008,
+    "overview": "Follow a day of the life of Big Buck Bunny when he meets three bullying rodents: Frank, Rinky, and Gamera. The rodents amuse themselves by harassing helpless creatures by throwing fruits, nuts and rocks at them. After the deaths of two of Bunny's favorite butterflies, and an offensive attack on Bunny himself, Bunny sets aside his gentle nature and orchestrates a complex plan for revenge.",
+    "poster_path": "/i9jJzvoXET4D9pOkoEwncSdNNER.jpg"
   },
   {
     "slug": "sintel",
-    "tmdb_id": 45745,
+    "film_id": 45745,
     "title": "Sintel",
     "source": {
       "provider": "youtube",
       "id": "eRsGyueVLvQ"
     },
-    "license": {
-      "name": "CC BY 3.0",
-      "url": "https://creativecommons.org/licenses/by/3.0/"
-    },
-    "credit": "(c) Blender Foundation | durian.blender.org"
+    "credit": "(c) Blender Foundation | durian.blender.org",
+    "year": 2010,
+    "overview": "A wandering warrior finds an unlikely friend in the form of a young dragon. The two develop a close bond, until one day the dragon is snatched away. She then sets out on a relentless quest to reclaim her friend, finding in the end that her quest exacts a far greater price than she had ever imagined.",
+    "poster_path": "/l98Zns4oQe1BSvbF4hJ8oL6VSf0.jpg"
   },
   {
     "slug": "tears-of-steel",
-    "tmdb_id": 133701,
+    "film_id": 133701,
     "title": "Tears of Steel",
     "source": {
       "provider": "youtube",
       "id": "R6MlUcmOul8"
     },
-    "license": {
-      "name": "CC BY 3.0",
-      "url": "https://creativecommons.org/licenses/by/3.0/"
-    },
-    "credit": "(c) Blender Foundation | mango.blender.org"
+    "credit": "(c) Blender Foundation | mango.blender.org",
+    "year": 2012,
+    "overview": "The film’s premise is about a group of warriors and scientists, who gathered at the “Oude Kerk” in Amsterdam to stage a crucial event from the past, in a desperate attempt to rescue the world from destructive robots.",
+    "poster_path": "/8qy3jRmaHR7f8VZh3iXCqCWfFsH.jpg"
   },
   {
     "slug": "elephants-dream",
-    "tmdb_id": 9761,
+    "film_id": 9761,
     "title": "Elephants Dream",
     "source": {
       "provider": "youtube",
       "id": "TLkA0RELQ1g"
     },
-    "license": {
-      "name": "CC BY 2.5",
-      "url": "https://creativecommons.org/licenses/by/2.5/"
-    },
-    "credit": "(c) Blender Foundation | orange.blender.org"
+    "credit": "(c) Blender Foundation | orange.blender.org",
+    "year": 2006,
+    "overview": "Elephants Dream is the story of two strange characters exploring a capricious and seemingly infinite machine. The elder, Proog, acts as a tour-guide and protector, happily showing off the sights and dangers of the machine to his initially curious but increasingly skeptical protege Emo. As their journey unfolds we discover signs that the machine is not all Proog thinks it is, and his guiding takes on a more desperate aspect.  Elephants Dream is a story about communication and fiction, made purposefully open-ended as the world’s first 3D animated “Open movie”.",
+    "poster_path": "/9zROtU9TkpZQrOuEaMAp68FOWLK.jpg"
   },
   {
     "slug": "night-of-the-living-dead-1968",
-    "tmdb_id": 10331,
+    "film_id": 10331,
     "title": "Night of the Living Dead",
     "source": {
       "provider": "archive",
       "id": "NightOfTheLivingDead1968-Restored",
       "file": "Notld1968Restoration-desktop_512kb.mp4"
     },
-    "license": {
-      "name": "Public Domain Mark 1.0",
-      "url": "https://creativecommons.org/publicdomain/mark/1.0/"
-    },
-    "credit": "Hosted by the Internet Archive"
+    "credit": "Hosted by the Internet Archive",
+    "year": 1968,
+    "overview": "A ragtag group barricade themselves in an old Pennsylvania farmhouse to remain safe from a horde of flesh-eating ghouls ravaging the Northeast.",
+    "poster_path": "/cnVAhFo8S8tVQL91RKmK53ZoXUD.jpg"
   },
   {
     "slug": "nosferatu-1922",
-    "tmdb_id": 653,
+    "film_id": 653,
     "title": "Nosferatu",
     "source": {
       "provider": "archive",
       "id": "nosferatu-1922_202504",
       "file": "Nosferatu (1922).mp4"
     },
-    "license": {
-      "name": "Public Domain Mark 1.0",
-      "url": "https://creativecommons.org/publicdomain/mark/1.0/"
-    },
-    "credit": "Hosted by the Internet Archive"
+    "credit": "Hosted by the Internet Archive",
+    "year": 1922,
+    "overview": "The mysterious Count Orlok summons a happily married real estate agent to his castle, located up in the Transylvanian mountains, to finalise a terrifying deal.",
+    "poster_path": "/zv7J85D8CC9qYagAEhPM63CIG6j.jpg"
   },
   {
     "slug": "the-general-1926",
-    "tmdb_id": 961,
+    "film_id": 961,
     "title": "The General",
     "source": {
       "provider": "archive",
       "id": "TheGeneral1926",
       "file": "The_General_1926_720p_512kb.mp4"
     },
-    "license": {
-      "name": "Public Domain Mark 1.0",
-      "url": "https://creativecommons.org/publicdomain/mark/1.0/"
-    },
-    "credit": "Hosted by the Internet Archive"
+    "credit": "Hosted by the Internet Archive",
+    "year": 1926,
+    "overview": "During America’s Civil War, Union spies steal engineer Johnnie Gray's beloved locomotive, 'The General'—with Johnnie's lady love aboard an attached boxcar—and he single-handedly must do all in his power to both get The General back and to rescue Annabelle.",
+    "poster_path": "/4NmV1Wei4LxT2lpjViCAScgCZLq.jpg"
   }
 ]

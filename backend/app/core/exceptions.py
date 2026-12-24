@@ -28,20 +28,20 @@ class NotFoundError(AppError):
     status_code, code, message = 404, "NOT_FOUND", "Resource not found"
 
 
-class TMDBError(AppError):
-    status_code, code, message = 502, "TMDB_API_ERROR", "Failed to retrieve data from TMDB"
+class YanzError(AppError):
+    status_code, code, message = 502, "YANZ_API_ERROR", "Failed to retrieve film data"
 
 
-class TMDBTimeoutError(TMDBError):
-    status_code, code, message = 504, "TMDB_TIMEOUT", "TMDB request timed out"
+class YanzTimeoutError(YanzError):
+    status_code, code, message = 504, "YANZ_TIMEOUT", "The film data service timed out"
 
 
-class TMDBAuthError(TMDBError):
-    status_code, code, message = 502, "TMDB_INVALID_CREDENTIALS", "TMDB credentials are invalid"
+class YanzAuthError(YanzError):
+    status_code, code, message = 502, "YANZ_INVALID_CREDENTIALS", "Film data service credentials are invalid"
 
 
-class TMDBRateLimitError(TMDBError):
-    status_code, code, message = 429, "TMDB_RATE_LIMITED", "TMDB rate limit reached, try again later"
+class YanzRateLimitError(YanzError):
+    status_code, code, message = 429, "YANZ_RATE_LIMITED", "Film data limit reached for now, try again later"
 
 
 def _json(status: int, message: str, code: str) -> JSONResponse:

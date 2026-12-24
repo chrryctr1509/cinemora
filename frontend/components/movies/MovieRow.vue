@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { MovieSummary, TVSummary } from '~/types/tmdb'
+import type { FilmSummary } from '~/types/film'
 
 const props = defineProps<{
   title: string
@@ -9,7 +9,7 @@ const props = defineProps<{
   limit?: number
 }>()
 
-const { items, pending, error, refresh } = useApiList<MovieSummary | TVSummary>(
+const { items, pending, error, refresh } = useApiList<FilmSummary>(
   `row:${props.path}:${JSON.stringify(props.query ?? {})}`,
   props.path,
   props.query,

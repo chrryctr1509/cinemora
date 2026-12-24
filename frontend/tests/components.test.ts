@@ -1,18 +1,17 @@
 import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import MovieCard from '~/components/movies/MovieCard.vue'
-import TmdbImage from '~/components/common/TmdbImage.vue'
+import FilmImage from '~/components/common/FilmImage.vue'
 import Pagination from '~/components/common/Pagination.vue'
 
 const NuxtLink = { props: ['to'], template: '<a :href="to"><slot /></a>' }
-const movie = { id: 7, title: 'Dune', overview: null, poster_path: '/p.jpg', backdrop_path: null, release_date: '2021-10-22', vote_average: 8.04, vote_count: 10, popularity: 1, genre_ids: [] }
+const movie = { id: 7, type: 'movie' as const, title: 'Dune', year: 2021, poster_path: '/p.jpg' }
 
 describe('MovieCard', () => {
-  it('renders title, year, rating, link and a lazy poster', () => {
+  it('renders title, year, link and a lazy poster', () => {
     const w = mount(MovieCard, { props: { item: movie }, global: { stubs: { NuxtLink } } })
     expect(w.text()).toContain('Dune')
     expect(w.text()).toContain('2021')
-    expect(w.text()).toContain('8.0')
     expect(w.find('a').attributes('href')).toBe('/movies/7')
     const img = w.find('img')
     expect(img.attributes('src')).toBe('https://image.tmdb.org/t/p/w342/p.jpg')
@@ -25,9 +24,9 @@ describe('MovieCard', () => {
   })
 })
 
-describe('TmdbImage', () => {
+describe('FilmImage', () => {
   it('swaps to the fallback when the image fails to load', async () => {
-    const w = mount(TmdbImage, { props: { src: 'https://x/y.jpg', alt: 'A' } })
+    const w = mount(FilmImage, { props: { src: 'https://x/y.jpg', alt: 'A' } })
     await w.find('img').trigger('error')
     expect(w.find('img').exists()).toBe(false)
     expect(w.find('[role=img]').exists()).toBe(true)
@@ -53,21 +52,18 @@ import WatchCard from '~/components/movies/WatchCard.vue'
 
 describe('WatchCard', () => {
   const item = {
-    slug: 'sintel', tmdb_id: 45745, title: 'Sintel', embed_url: 'https://x', media_url: null, source_url: 'https://y', credit: 'c',
-    license: { name: 'CC BY 3.0', url: 'https://creativecommons.org/licenses/by/3.0/' },
+    slug: 'sintel', film_id: 45745, year: 2010, overview: 'o', poster_path: '/s.jpg', title: 'Sintel', embed_url: 'https://x', media_url: null, source_url: 'https://y', credit: 'c',
     source: { provider: 'youtube' as const, id: 'abc', file: null },
-    movie: { id: 45745, title: 'Sintel', overview: null, poster_path: '/s.jpg', backdrop_path: null, release_date: '2010-09-27', vote_average: 7, vote_count: 1, popularity: 1, genre_ids: [] },
   }
-  it('links to the player, shows license and year', () => {
+  it('links to the player, shows the year', () => {
     const w = mount(WatchCard, { props: { item }, global: { stubs: { NuxtLink } } })
     expect(w.find('a').attributes('href')).toBe('/watch/sintel')
     expect(w.text()).toContain('Sintel')
     expect(w.text()).toContain('2010')
-    expect(w.text()).toContain('CC BY 3.0')
     expect(w.text()).toContain('Free')
   })
-  it('still renders when TMDB metadata is missing', () => {
-    const w = mount(WatchCard, { props: { item: { ...item, movie: null } }, global: { stubs: { NuxtLink } } })
+  it('still renders without a poster', () => {
+    const w = mount(WatchCard, { props: { item: { ...item, poster_path: null } }, global: { stubs: { NuxtLink } } })
     expect(w.text()).toContain('Sintel')
     expect(w.find('[role=img]').exists()).toBe(true)
   })

@@ -1,26 +1,26 @@
 # CINEMORA
 
-A cinematic movie discovery web app. Browse trending, popular, top-rated and upcoming movies, search and filter, and view cast, crew and trailers. Personal, non-commercial learning project.
+A cinematic movie discovery web app. Browse trending and popular movies and TV series, search by title, see seasons and recommendations, and watch a small library of free films. Personal, non-commercial learning project.
 
-Movie data and images are provided by [TMDB](https://www.themoviedb.org). This product uses the TMDB API but is not endorsed or certified by TMDB.
+Film metadata is retrieved through [Yanz API](https://www.yanzapi.my.id); the data and posters originate from [TMDB](https://www.themoviedb.org). CINEMORA is not endorsed or certified by TMDB.
 
 ## Status
 
 | Phase | Scope | State |
 |---|---|---|
 | 1 | Foundation (FastAPI, Nuxt 3, config, error envelope) | Done |
-| 2 | TMDB integration (client, cache, endpoints) | Done |
-| 3 | Frontend discovery (home, movies, TV, discover, search, detail, credits) | Done |
+| 2 | Yanz API integration (client, cache, endpoints) | Done |
+| 3 | Frontend discovery (home, movies, TV, search, detail, credits) | Done |
 | 4-7 | Auth, watchlist, reviews, optimization, full docs | Planned |
 
 ## Stack
 
 - **Frontend:** Nuxt 3, Vue 3, TypeScript, Tailwind CSS, Pinia, VueUse, Lucide
 - **Backend:** Python 3.12, FastAPI, Pydantic, SQLAlchemy, Alembic, HTTPX
-- **Data:** MySQL/MariaDB, Redis (falls back to an in-memory cache when Redis is down)
-- **External:** TMDB API v3
+- **Data:** MySQL/MariaDB, Redis (falls back to a local SQLite cache file when Redis is down)
+- **External:** Yanz API (film metadata)
 
-The TMDB token lives only in the backend. The browser talks to the FastAPI backend, never to TMDB.
+The Yanz API key lives only in the backend. The browser talks to the FastAPI backend, never to Yanz.
 
 ## Setup
 
@@ -31,11 +31,15 @@ cd backend
 python -m venv .venv
 .venv\Scripts\activate          # Windows (use source .venv/bin/activate on Linux/macOS)
 pip install -r requirements.txt
-cp .env.example .env            # then set TMDB_ACCESS_TOKEN and JWT_SECRET_KEY
+cp .env.example .env            # then set YANZ_API_KEY and JWT_SECRET_KEY
 uvicorn app.main:app --reload   # http://localhost:8000  (docs: /docs)
 ```
 
-Get a free TMDB **API Read Access Token** at https://www.themoviedb.org/settings/api and put it in `backend/.env` as `TMDB_ACCESS_TOKEN`.
+Get a key at https://www.yanzapi.my.id/akun and put it in `backend/.env` as `YANZ_API_KEY`.
+
+The free plan allows **50 requests per day**. Responses are therefore cached for 12 hours
+(`YANZ_CACHE_TTL_SECONDS`), the cache survives restarts, and expired entries are served when the quota runs out.
+Only metadata is used; the player and embed links in Yanz responses are dropped.
 
 ### Frontend
 
@@ -54,7 +58,7 @@ and add the host to `vite.server.allowedHosts` in `frontend/nuxt.config.ts`.
 ## Tests
 
 ```bash
-cd backend && python -m pytest        # TMDB is mocked, no internet or API key needed
+cd backend && python -m pytest        # Yanz is mocked, no internet or API key needed
 cd frontend && npm test
 cd frontend && npx vue-tsc --noEmit   # type check
 ```
@@ -63,8 +67,8 @@ cd frontend && npx vue-tsc --noEmit   # type check
 
 All responses use one envelope: `{ "success", "message", "data", "meta" }`, or on failure `{ "success": false, "message", "error": { "code" } }`.
 
-Main routes under `/api`: `movies/{popular,top-rated,upcoming,now-playing,trending,search,discover}`, `movies/{id}[/credits|/videos|/recommendations|/similar]`, `genres/movie`, `tv/*`, `people/*`, `health`.
+Main routes under `/api`: `movies/{trending,popular}`, `movies/{id}[/recommendations]`, `tv/popular`, `tv/{id}[/recommendations|/seasons/{n}]`, `search`, `library`, `health`.
 
-## License / data
+## Data
 
-Application code: personal learning project. TMDB data and images remain property of their owners and are subject to the TMDB terms of use.
+TMDB data and images remain property of their owners and are subject to the TMDB terms of use.

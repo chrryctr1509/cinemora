@@ -12,17 +12,19 @@ class Settings(BaseSettings):
     debug: bool = False
     log_level: str = "INFO"
 
-    # TMDB (token is server-side only, never sent to the browser)
-    tmdb_access_token: str = ""
-    tmdb_base_url: str = "https://api.themoviedb.org/3"
-    tmdb_timeout_seconds: float = 10.0
+    # Yanz film metadata (key is server-side only). The free plan allows 50 requests/day,
+    # hence the long cache; expired entries are still served when the quota runs out.
+    yanz_api_key: str = ""
+    yanz_base_url: str = "https://www.yanzapi.my.id/api"
+    yanz_timeout_seconds: float = 10.0
+    yanz_cache_ttl_seconds: int = 43200
 
     # Database
     database_url: str = "mysql+pymysql://cinemora:cinemora@localhost:3306/cinemora"
 
     # Redis
     redis_url: str = "redis://localhost:6379/0"
-    cache_ttl_seconds: int = 600
+    cache_path: str = ".cache/cache.db"  # used when Redis is down
 
     # Auth
     jwt_secret_key: str = Field(default="change-me", min_length=8)

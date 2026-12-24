@@ -1,39 +1,24 @@
-import asyncio
-import logging
-
-from app.core.exceptions import AppError, NotFoundError
-from app.integrations.tmdb.schemas import MovieSummary
-from app.integrations.tmdb.service import TMDBService
-from app.modules.library.schemas import CatalogEntry, LibraryItem
-
-logger = logging.getLogger("cinemora")
+from app.core.exceptions import NotFoundError
+from app.modules.library.schemas import CatalogEntry
 
 
 class LibraryService:
-    def __init__(self, tmdb: TMDBService, entries: list[CatalogEntry]):
-        self._tmdb = tmdb
+    """The free library is fully local, so it works without any film API."""
+
+    def __init__(self, entries: list[CatalogEntry]):
         self._entries = entries
 
-    async def _enrich(self, entry: CatalogEntry) -> LibraryItem:
-        movie: MovieSummary | None = None
-        try:
-            movie = await self._tmdb.get(f"/movie/{entry.tmdb_id}", MovieSummary)
-        except AppError:
-            # Streaming must keep working even if TMDB metadata is unavailable.
-            logger.warning("TMDB metadata unavailable for library item %s", entry.slug)
-        return LibraryItem(**entry.model_dump(exclude={"embed_url", "media_url", "source_url"}), movie=movie)
+    def list(self) -> list[CatalogEntry]:
+        return self._entries
 
-    async def list(self) -> list[LibraryItem]:
-        return list(await asyncio.gather(*(self._enrich(e) for e in self._entries)))
+    def by_slug(self, slug: str) -> CatalogEntry:
+        return self._find("slug", slug)
 
-    async def by_slug(self, slug: str) -> LibraryItem:
-        entry = next((e for e in self._entries if e.slug == slug), None)
+    def by_film_id(self, film_id: int) -> CatalogEntry:
+        return self._find("film_id", film_id)
+
+    def _find(self, field: str, value: str | int) -> CatalogEntry:
+        entry = next((e for e in self._entries if getattr(e, field) == value), None)
         if entry is None:
             raise NotFoundError("This title is not in the free library")
-        return await self._enrich(entry)
-
-    async def by_tmdb_id(self, tmdb_id: int) -> LibraryItem:
-        entry = next((e for e in self._entries if e.tmdb_id == tmdb_id), None)
-        if entry is None:
-            raise NotFoundError("This title is not in the free library")
-        return await self._enrich(entry)
+        return entry

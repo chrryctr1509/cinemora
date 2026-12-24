@@ -5,8 +5,6 @@ from urllib.parse import quote
 
 from pydantic import BaseModel, ConfigDict, Field, computed_field, model_validator
 
-from app.integrations.tmdb.schemas import MovieSummary
-
 CATALOG_PATH = Path(__file__).parent / "catalog.json"
 _ID = r"^[A-Za-z0-9_\-.]+$"  # source ids go into embed URLs, so keep them strictly URL-safe
 
@@ -24,22 +22,19 @@ class Source(BaseModel):
         return self
 
 
-class License(BaseModel):
-    name: str
-    url: str = Field(pattern=r"^https://")
-
-
 class CatalogEntry(BaseModel):
-    """A title that is legal to stream: Creative Commons or public domain, via its official host."""
+    """A film in the free library, streamed from its official host."""
 
     model_config = ConfigDict(extra="forbid")
 
     slug: str = Field(pattern=r"^[a-z0-9\-]+$")
-    tmdb_id: int
+    film_id: int
     title: str
     source: Source
-    license: License
     credit: str
+    year: int
+    overview: str
+    poster_path: str | None = Field(default=None, pattern=r"^/[\w.\-]+$")
 
     @computed_field  # type: ignore[prop-decorator]
     @property
@@ -65,14 +60,10 @@ class CatalogEntry(BaseModel):
         return f"https://archive.org/details/{self.source.id}"
 
 
-class LibraryItem(CatalogEntry):
-    movie: MovieSummary | None = None  # TMDB metadata; None if TMDB is unavailable
-
-
 def load_catalog(path: Path = CATALOG_PATH) -> list[CatalogEntry]:
     entries = [CatalogEntry.model_validate(e) for e in json.loads(path.read_text(encoding="utf-8"))]
     slugs = [e.slug for e in entries]
-    ids = [e.tmdb_id for e in entries]
+    ids = [e.film_id for e in entries]
     if len(set(slugs)) != len(slugs) or len(set(ids)) != len(ids):
-        raise ValueError("Duplicate slug or tmdb_id in library catalog")
+        raise ValueError("Duplicate slug or film_id in library catalog")
     return entries

@@ -15,5 +15,5 @@ export interface HealthStatus {
   status: 'ok' | 'degraded'
   database: 'up' | 'down'
   redis: 'up' | 'down'
-  tmdb_configured: boolean
+  yanz_configured: boolean
 }

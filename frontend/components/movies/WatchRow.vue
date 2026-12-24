@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { LibraryItem } from '~/types/tmdb'
+import type { LibraryItem } from '~/types/film'
 
 const api = useApi()
 const { data, pending, error, refresh } = await useAsyncData('home-library', () => api.get<LibraryItem[]>('/library'))
@@ -11,7 +11,7 @@ const items = computed(() => data.value?.data ?? [])
     <div class="mb-3 flex items-end justify-between">
       <div>
         <h2 class="text-xl font-semibold">Watch Free Now</h2>
-        <p class="text-xs text-zinc-500">Full movies you can play right here: Creative Commons and public domain.</p>
+        <p class="text-xs text-zinc-500">Full movies you can play right here.</p>
       </div>
       <NuxtLink to="/watch" class="text-sm text-zinc-400 hover:text-crimson-400">See all</NuxtLink>
     </div>
