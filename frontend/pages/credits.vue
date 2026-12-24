@@ -28,8 +28,12 @@ useHead({ title: 'About & Credits — CINEMORA' })
     <section class="mt-8">
       <h2 class="text-xl font-semibold">Free to Watch</h2>
       <p class="mt-2 text-sm leading-relaxed text-zinc-300">
-        Full films are streamed from official YouTube channels and the Internet Archive. The credit and source are
-        shown on each film's page. CINEMORA does not host any video.
+        Big Buck Bunny, Sintel and Tears of Steel
+        (<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer" class="text-crimson-400 underline">CC BY 3.0</a>)
+        and Elephants Dream
+        (<a href="https://creativecommons.org/licenses/by/2.5/" target="_blank" rel="noopener noreferrer" class="text-crimson-400 underline">CC BY 2.5</a>)
+        are © <a href="https://studio.blender.org/films/" target="_blank" rel="noopener noreferrer" class="text-crimson-400 underline">Blender Foundation</a>.
+        CINEMORA does not host any video.
       </p>
     </section>
   </div>

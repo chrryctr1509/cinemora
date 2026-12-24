@@ -31,7 +31,6 @@ useHead(() => ({ title: item.value ? `Watch ${item.value.title} — CINEMORA` : 
         :aria-label="`${item.title} (full movie)`"
       >
         Your browser cannot play this video.
-        <a :href="item.source_url">Open it on the Internet Archive</a>.
       </video>
       <iframe
         v-else-if="item.embed_url"
@@ -47,10 +46,6 @@ useHead(() => ({ title: item.value ? `Watch ${item.value.title} — CINEMORA` : 
     <div class="mt-5 grid gap-6 md:grid-cols-[1fr_auto]">
       <div>
         <p class="max-w-3xl leading-relaxed text-zinc-300">{{ item.overview }}</p>
-        <p class="mt-4 text-xs text-zinc-500">
-          {{ item.credit }} ·
-          Streamed from <a :href="item.source_url" target="_blank" rel="noopener noreferrer" class="underline hover:text-zinc-300">{{ item.source.provider === 'youtube' ? 'the official YouTube channel' : 'the Internet Archive' }}</a>; CINEMORA does not host this video.
-        </p>
       </div>
       <NuxtLink :to="`/movies/${item.film_id}`" class="inline-flex h-fit items-center gap-2 rounded-md border border-white/15 px-4 py-2 text-sm transition hover:border-crimson-500">
         <Info class="h-4 w-4" /> Movie details
