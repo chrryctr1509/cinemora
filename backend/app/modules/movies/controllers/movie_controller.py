@@ -42,7 +42,8 @@ async def player(
     movie_id: MovieId,
     yanz: Yanz,
     server: Annotated[str, Query(pattern=r"^(vidy|embedmaster|vidsrc|vidlink)$")] = "vidy",
+    autoplay: bool = False,
 ):
     """Proxy the Yanz HTML player; the Yanz API key never reaches the browser."""
-    html = await yanz.embed("movie", movie_id, server=server)
+    html = await yanz.embed("movie", movie_id, server=server, autoplay=autoplay)
     return HTMLResponse(content=html)

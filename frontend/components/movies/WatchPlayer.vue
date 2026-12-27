@@ -4,7 +4,7 @@ import { ExternalLink, RotateCcw } from 'lucide-vue-next'
 import type { LibraryItem } from '~/types/film'
 import { posterUrl } from '~/utils/image'
 
-defineProps<{ item: LibraryItem }>()
+defineProps<{ item: LibraryItem; autoplay?: boolean }>()
 
 const video = ref<HTMLVideoElement | null>(null)
 const failed = ref(false)
@@ -31,6 +31,7 @@ function retry() {
         :poster="posterUrl(item.poster_path, 'w780') ?? undefined"
         class="h-full w-full"
         controls
+        :autoplay="autoplay"
         playsinline
         webkit-playsinline
         x-webkit-airplay="allow"
@@ -46,7 +47,7 @@ function retry() {
       </video>
       <iframe
         v-else-if="item.embed_url"
-        :src="item.embed_url"
+        :src="autoplay ? `${item.embed_url}&autoplay=1` : item.embed_url"
         :title="`${item.title} (full movie)`"
         class="h-full w-full"
         allow="autoplay; fullscreen; picture-in-picture; encrypted-media"

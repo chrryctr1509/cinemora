@@ -22,6 +22,14 @@ describe('WatchPlayer iOS media compatibility', () => {
     expect(video.attributes('x-webkit-airplay')).toBe('allow')
   })
 
+  it('starts by itself only when asked to, for files and YouTube', () => {
+    const youtube = { ...item, media_url: null, embed_url: 'https://www.youtube-nocookie.com/embed/x?rel=0' }
+    expect(mount(WatchPlayer, { props: { item } }).get('video').attributes('autoplay')).toBeUndefined()
+    expect(mount(WatchPlayer, { props: { item, autoplay: true } }).get('video').attributes('autoplay')).toBeDefined()
+    expect(mount(WatchPlayer, { props: { item: youtube } }).get('iframe').attributes('src')).toBe(youtube.embed_url)
+    expect(mount(WatchPlayer, { props: { item: youtube, autoplay: true } }).get('iframe').attributes('src')).toBe(`${youtube.embed_url}&autoplay=1`)
+  })
+
   it('shows a recoverable error when Safari cannot load the media', async () => {
     const wrapper = mount(WatchPlayer, { props: { item } })
     await wrapper.findAll('source')[1]!.trigger('error')

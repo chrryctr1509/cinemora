@@ -232,3 +232,16 @@ def test_bursts_are_spread_out(yanz):
 
     asyncio.run(run())
     assert peak == 6
+
+
+@respx.mock
+@pytest.mark.parametrize("path,source,expected", [
+    ("movies/7/player?server=vidy&autoplay=true", "https://p.test/7", "https://p.test/7?autoplay=true"),
+    ("tv/7/player?server=vidlink&autoplay=true", "https://p.test/7?a=1", "https://p.test/7?a=1&amp;autoplay=true"),
+    ("movies/7/player?server=vidsrc&autoplay=true", "https://p.test/7", "https://p.test/7"),
+    ("movies/7/player?server=vidy", "https://p.test/7", "https://p.test/7"),
+])
+def test_player_autoplay_only_when_asked_and_supported(client, path, source, expected):
+    respx.get(f"{BASE}/embed").mock(return_value=httpx.Response(
+        200, text=f'<html><iframe src="{source}" allow="autoplay"></iframe></html>', headers={"content-type": "text/html"}))
+    assert f'<iframe src="{expected}" allow' in client.get(f"/api/{path}").text

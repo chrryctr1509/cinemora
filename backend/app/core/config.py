@@ -32,6 +32,10 @@ class Settings(BaseSettings):
     access_token_expire_minutes: int = 15
     refresh_token_expire_days: int = 7
 
+    # Admin page (/admin). Stays off until a password of at least 12 characters is set.
+    admin_password: str = ""
+    preroll_path: str = ".cache/preroll"  # ads and their uploaded files
+
     # CORS (comma separated)
     cors_origins: str = "http://localhost:3000"
 

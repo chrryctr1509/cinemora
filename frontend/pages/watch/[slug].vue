@@ -19,8 +19,11 @@ useHead(() => ({ title: item.value ? `Watch ${item.value.title} — GEFLIX` : 'G
     <NuxtLink to="/watch" class="text-sm text-zinc-400 hover:text-crimson-400">← Free to Watch</NuxtLink>
     <h1 class="mt-3 text-3xl font-bold">{{ item.title }}</h1>
 
-    <WatchPlayer class="mt-4" :item="item" />
+    <div class="mt-4">
+      <PrerollGate v-slot="{ adShown }" page="watch"><WatchPlayer :item="item" :autoplay="adShown" /></PrerollGate>
+    </div>
 
+    <PageBanner position="middle" />
     <div class="mt-5 grid gap-6 md:grid-cols-[1fr_auto]">
       <div>
         <p class="max-w-3xl leading-relaxed text-zinc-300">{{ item.overview }}</p>

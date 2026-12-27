@@ -48,29 +48,31 @@ const playerUrl = computed(() => {
       </label>
     </div>
 
-    <div class="aspect-video overflow-hidden rounded-xl bg-black ring-1 ring-white/10">
-      <button
-        v-if="!started"
-        type="button"
-        class="flex h-full w-full flex-col items-center justify-center gap-2 text-white transition hover:bg-white/5"
-        @click="started = true"
-      >
-        <span class="rounded-md bg-crimson-600 px-6 py-3 font-semibold">▶ Putar episode {{ episode }}</span>
-        <span class="text-xs text-zinc-400">Khusus pemilik situs, perlu login</span>
-      </button>
-      <iframe
-        v-else
-        :key="playerUrl"
-        :src="playerUrl"
-        :title="`${title} episode ${episode} player`"
-        class="h-full w-full"
-        allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
-        allowfullscreen
-        sandbox="allow-scripts allow-same-origin allow-forms allow-presentation allow-popups"
-        loading="lazy"
-        referrerpolicy="strict-origin-when-cross-origin"
-      />
-    </div>
+    <PrerollGate page="anime">
+      <div class="aspect-video overflow-hidden rounded-xl bg-black ring-1 ring-white/10">
+        <button
+          v-if="!started"
+          type="button"
+          class="flex h-full w-full flex-col items-center justify-center gap-2 text-white transition hover:bg-white/5"
+          @click="started = true"
+        >
+          <span class="rounded-md bg-crimson-600 px-6 py-3 font-semibold">▶ Putar episode {{ episode }}</span>
+          <span class="text-xs text-zinc-400">Khusus pemilik situs, perlu login</span>
+        </button>
+        <iframe
+          v-else
+          :key="playerUrl"
+          :src="playerUrl"
+          :title="`${title} episode ${episode} player`"
+          class="h-full w-full"
+          allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
+          allowfullscreen
+          sandbox="allow-scripts allow-same-origin allow-forms allow-presentation allow-popups"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+        />
+      </div>
+    </PrerollGate>
     <p class="mt-2 text-xs leading-relaxed text-zinc-500">
       Player disediakan oleh layanan pihak ketiga. Ketersediaan video dan subtitle mengikuti server yang dipilih.
     </p>

@@ -10,9 +10,12 @@ from app.core.config import get_settings
 from app.core.database import engine
 from app.core.dependencies import close_yanz_service
 from app.core.exceptions import register_exception_handlers
+from app.modules.admin.auth import router as admin_router
 from app.modules.anime.controllers.anime_controller import router as anime_router
 from app.modules.library.controllers.library_controller import router as library_router
 from app.modules.movies.controllers.movie_controller import router as movies_router
+from app.modules.preroll.controller import admin_router as preroll_admin_router
+from app.modules.preroll.controller import public_router as preroll_router
 from app.modules.search.controllers.search_controller import router as search_router
 from app.modules.tv.controllers.tv_controller import router as tv_router
 from app.utils.responses import success_body
@@ -43,7 +46,10 @@ def create_app() -> FastAPI:
     )
     register_exception_handlers(app)
 
-    for r in (movies_router, tv_router, anime_router, search_router, library_router):
+    for r in (
+        movies_router, tv_router, anime_router, search_router, library_router,
+        preroll_router, admin_router, preroll_admin_router,
+    ):
         app.include_router(r, prefix="/api")
 
     @app.get("/api/health", tags=["system"])

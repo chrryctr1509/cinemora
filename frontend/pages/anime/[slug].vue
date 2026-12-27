@@ -63,6 +63,7 @@ useHead(() => ({ title: anime.value ? `${anime.value.title} — GEFLIX` : 'GEFLI
         :title="anime.title"
         :episode="selectedEpisode.episode"
       />
+      <PageBanner position="middle" />
       <AnimeSeasons :key="anime.slug" :slug="anime.slug" :title="anime.title" />
       <div>
         <h2 class="mb-3 text-xl font-semibold">Episodes</h2>

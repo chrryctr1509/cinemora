@@ -103,3 +103,11 @@ The backend requests Yanz `/anime/embed` and keeps `YANZ_API_KEY` server-side. C
 `YANZ_API_KEY` in the backend environment; do not put the key in frontend environment
 variables or browser URLs. The upstream embed server accepts numeric server IDs starting
 at 1; the frontend currently exposes servers 1–3.
+
+
+## Ads
+
+`/admin` manages two kinds of ads, with a live preview on the real pages: image or video ads (file or YouTube) that
+play in the player before a film, and image banners on chosen pages (top, middle, bottom, sticky or popup). Set `ADMIN_PASSWORD` (at least 12 characters) in `backend/.env`; without it the page is off.
+Changing the password signs out every session. Ads and uploads live in `backend/.cache/preroll`, which is on the
+`backend-cache` volume in Docker. An ad that fails to load never blocks the film.

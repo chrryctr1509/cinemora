@@ -24,8 +24,11 @@ useHead(() => ({ title: movie.value ? `${movie.value.title} — GEFLIX` : 'GEFLI
 <template>
   <div v-if="movie" class="pb-8">
     <!-- Prefer the licensed full movie whenever the free library has it. -->
-    <WatchPlayer v-if="data?.free" class="mx-auto max-w-5xl px-4 py-6" :item="data.free" />
+    <div v-if="data?.free" class="mx-auto max-w-5xl px-4 py-6">
+      <PrerollGate v-slot="{ adShown }" page="movie"><WatchPlayer :item="data.free" :autoplay="adShown" /></PrerollGate>
+    </div>
     <FilmPlayer v-else kind="movie" :film-id="movie.id" :title="movie.title" />
+    <PageBanner position="middle" />
     <FilmHeader :film="movie">
       <div v-if="data?.free" class="mt-5 flex flex-wrap gap-3">
         <NuxtLink :to="`/watch/${data.free.slug}`" class="inline-flex items-center gap-2 rounded-md border border-white/15 px-5 py-2.5 text-sm font-semibold transition hover:border-crimson-500">

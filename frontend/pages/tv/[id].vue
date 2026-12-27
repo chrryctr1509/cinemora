@@ -17,6 +17,7 @@ useHead(() => ({ title: show.value ? `${show.value.title} — GEFLIX` : 'GEFLIX'
 <template>
   <div v-if="show" class="pb-8">
     <SeasonList v-if="show.total_seasons" :series-id="show.id" :total="show.total_seasons" :title="show.title" />
+    <PageBanner position="middle" />
     <FilmHeader :film="show" />
     <MovieRow title="Recommendations" :path="`/tv/${show.id}/recommendations`" />
   </div>

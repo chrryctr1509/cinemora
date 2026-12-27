@@ -52,18 +52,21 @@ const playerUrl = computed(() => {
         </select>
       </label>
     </div>
-    <div class="aspect-video overflow-hidden rounded-xl bg-black ring-1 ring-white/10">
-      <iframe
-        :key="playerUrl"
-        :src="playerUrl"
-        :title="`${title} player`"
-        class="h-full w-full"
-        allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
-        allowfullscreen
-        loading="lazy"
-        referrerpolicy="strict-origin-when-cross-origin"
-      />
-    </div>
+    <!-- Not keyed by server: switching servers does not repeat the ad. -->
+    <PrerollGate v-slot="{ adShown }" :key="`${kind}-${filmId}-${season}-${episode}`" :page="kind">
+      <div class="aspect-video overflow-hidden rounded-xl bg-black ring-1 ring-white/10">
+        <iframe
+          :key="playerUrl"
+          :src="adShown ? `${playerUrl}&autoplay=true` : playerUrl"
+          :title="`${title} player`"
+          class="h-full w-full"
+          allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
+          allowfullscreen
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+        />
+      </div>
+    </PrerollGate>
     <p class="mt-2 text-xs leading-relaxed text-zinc-500">
       Player disediakan oleh penyedia pihak ketiga. Ketersediaan video, subtitle, iklan, dan kompatibilitas mengikuti server yang dipilih.
     </p>

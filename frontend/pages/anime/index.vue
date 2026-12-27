@@ -26,6 +26,7 @@ useHead(() => ({ title: q.value ? `${q.value} — Anime — GEFLIX` : 'Anime —
         {{ t.label }}
       </button>
     </div>
+    <PageBanner position="middle" />
     <div class="mt-6">
       <AnimeBrowser v-if="q" :key="q" path="/anime/search" :q="q" :empty-title="`No anime found for “${q}”`" />
       <AnimeBrowser v-else-if="view === 'latest'" key="latest" path="/anime/latest" empty-title="No anime found" />

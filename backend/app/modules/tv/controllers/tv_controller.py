@@ -42,7 +42,8 @@ async def player(
     season: Annotated[int, Query(ge=1, le=200)] = 1,
     episode: Annotated[int, Query(ge=1, le=500)] = 1,
     server: Annotated[str, Query(pattern=r"^(vidy|embedmaster|vidsrc|vidlink)$")] = "vidy",
+    autoplay: bool = False,
 ):
     """Proxy the Yanz HTML player for a selected TV episode."""
-    html = await yanz.embed("tv", series_id, season=season, episode=episode, server=server)
+    html = await yanz.embed("tv", series_id, season=season, episode=episode, server=server, autoplay=autoplay)
     return HTMLResponse(content=html)

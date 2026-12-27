@@ -14,6 +14,8 @@ useHead({ title: 'About & Credits — GEFLIX' })
       </p>
     </section>
 
+    <PageBanner position="middle" />
+
     <section class="mt-8 rounded-xl border border-white/10 bg-ink-800 p-6">
       <h2 class="text-xl font-semibold">Film data</h2>
       <p class="mt-2 text-sm leading-relaxed text-zinc-300">

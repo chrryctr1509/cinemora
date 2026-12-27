@@ -47,6 +47,7 @@ useHead({ title: 'GEFLIX — Discover movies, TV series and anime' })
     <div class="pb-10 pt-4">
       <MixedRow title="Trending: Movies, TV &amp; Anime" :anime="popularAnime" />
       <AnimeRow title="Popular Anime" :items="popularAnime" :pending="animePending" see-all="/anime" />
+      <PageBanner position="middle" />
       <MovieRow title="Popular Movies" path="/movies/popular" see-all="/movies" />
       <MovieRow title="Popular TV Series" path="/tv/popular" see-all="/tv" />
       <AnimeRow title="Latest Anime" :items="latestAnime" :pending="animePending" see-all="/anime?view=latest" />

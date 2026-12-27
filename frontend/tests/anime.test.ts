@@ -4,6 +4,7 @@ import AnimeCard from '~/components/anime/AnimeCard.vue'
 import AnimePlayer from '~/components/anime/AnimePlayer.vue'
 import { animeSeasons, officialAnimeLinks } from '~/utils/anime'
 
+const PrerollGate = { template: '<div><slot /></div>' }
 const NuxtLink = { props: ['to'], template: '<a :href="to"><slot /></a>' }
 
 describe('AnimeCard', () => {
@@ -28,7 +29,7 @@ describe('AnimePlayer', () => {
   async function player(get: () => Promise<unknown>, apiBase = 'http://api.test/api', animePlayerLocked = false) {
     vi.stubGlobal('useRuntimeConfig', () => ({ public: { apiBase, animePlayerLocked } }))
     vi.stubGlobal('useApi', () => ({ get }))
-    const w = mount(AnimePlayer, { props: { slug: 'a-1', title: 'A', episode: '1' } })
+    const w = mount(AnimePlayer, { props: { slug: 'a-1', title: 'A', episode: '1' }, global: { stubs: { PrerollGate } } })
     await flushPromises()
     return w
   }

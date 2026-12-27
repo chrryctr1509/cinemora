@@ -37,6 +37,7 @@ useHead(() => ({ title: q.value ? `${q.value} — Search — GEFLIX` : 'Search �
       <button type="submit" class="rounded-lg bg-crimson-600 px-5 text-sm font-semibold transition hover:bg-crimson-500">Search</button>
     </form>
 
+    <PageBanner position="middle" />
     <EmptyState v-if="!q" class="mt-6" title="Search GEFLIX" description="Type a title, then press Enter." />
     <template v-else>
       <div class="mt-4 flex flex-wrap gap-2">

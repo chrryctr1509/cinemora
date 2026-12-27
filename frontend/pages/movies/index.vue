@@ -15,6 +15,7 @@ useHead({ title: 'Movies — GEFLIX' })
         {{ t.label }}
       </button>
     </div>
+    <PageBanner position="middle" />
     <FilmBrowser :key="category" class="mt-6" :path="`/movies/${category}`" empty-title="No movies found" />
   </div>
 </template>

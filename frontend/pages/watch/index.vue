@@ -15,6 +15,7 @@ useHead({ title: 'Free to Watch — GEFLIX' })
       and classics in the public domain.
     </p>
 
+    <PageBanner position="middle" />
     <div class="mt-6">
       <ErrorState v-if="error" :message="errorMessage(error)" @retry="refresh()" />
       <div v-else-if="pending && !items.length" class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">

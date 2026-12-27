@@ -23,6 +23,19 @@ from app.integrations.yanz.schemas import (
 logger = logging.getLogger("cinemora")
 
 Kind = Literal["movie", "tv"]
+# Servers whose player starts by itself with "autoplay=true" (tried in Chrome; VidSrc ignores it).
+_AUTOPLAY_SERVERS = {"vidy", "vidlink"}
+_IFRAME_SRC = re.compile(r'(<iframe\b[^>]*?\ssrc=")([^"]+)(")', re.I)
+
+
+def _with_autoplay(html: str) -> str:
+    def add(match: re.Match[str]) -> str:
+        url = match[2]
+        return f"{match[1]}{url}{'&amp;' if '?' in url else '?'}autoplay=true{match[3]}"
+
+    return _IFRAME_SRC.sub(add, html, count=1)
+
+
 _YANZ_TYPE = {"movie": "movie", "tv": "series"}
 _POSTER = re.compile(r"^https://image\.tmdb\.org/t/p/\w+(/[^/?#]+)$")
 # Expired entries are kept this long so they can stand in when the quota runs out.
@@ -167,6 +180,7 @@ class YanzService:
         season: int = 1,
         episode: int = 1,
         server: str = "vidy",
+        autoplay: bool = False,
     ) -> str:
         params: dict[str, Any] = {
             "id": film_id,
@@ -175,7 +189,8 @@ class YanzService:
         }
         if kind == "tv":
             params.update({"season": season, "episode": episode})
-        return await self._client.embed(params)
+        html = await self._client.embed(params)
+        return _with_autoplay(html) if autoplay and server in _AUTOPLAY_SERVERS else html
 
     async def anime_home(self) -> list[AnimeSection]:
         def convert(raw):
