@@ -23,6 +23,10 @@ export default defineNuxtConfig({
     head: {
       title: 'GEFLIX',
       meta: [{ name: 'description', content: 'Discover movies and TV series with GEFLIX.' }],
+      link: [
+        { rel: 'icon', href: '/favicon.ico', sizes: '48x48' },
+        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
+      ],
     },
   },
 })

@@ -24,7 +24,9 @@ const isActive = (to: string) => (to === '/' ? route.path === '/' : route.path.s
 <template>
   <header class="sticky top-0 z-40 border-b border-white/10 bg-ink-900/85 backdrop-blur">
     <div class="mx-auto flex h-16 max-w-7xl items-center gap-6 px-4">
-      <NuxtLink to="/" class="text-xl font-bold tracking-[0.25em] text-crimson-500">GEFLIX</NuxtLink>
+      <NuxtLink to="/" class="shrink-0">
+        <img src="/logo.png" alt="GEFLIX" width="445" height="160" class="h-9 w-auto" />
+      </NuxtLink>
 
       <nav class="hidden items-center gap-1 md:flex" aria-label="Main">
         <NuxtLink v-for="l in links" :key="l.to" :to="l.to" class="rounded-md px-3 py-1.5 text-sm transition hover:text-white" :class="isActive(l.to) ? 'bg-white/10 text-white' : 'text-zinc-400'">
