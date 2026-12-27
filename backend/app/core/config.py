@@ -12,7 +12,7 @@ class Settings(BaseSettings):
     debug: bool = False
     log_level: str = "INFO"
 
-    # Yanz film metadata (key is server-side only). The free plan allows 50 requests/day,
+    # Yanz film metadata (key is server-side only). Limits depend on the account's plan,
     # hence the long cache; expired entries are still served when the quota runs out.
     yanz_api_key: str = ""
     yanz_base_url: str = "https://www.yanzapi.my.id/api"

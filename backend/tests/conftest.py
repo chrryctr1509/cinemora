@@ -10,6 +10,11 @@ from app.main import app
 BASE = "https://yanz.test/api/film"
 
 
+@pytest.fixture(autouse=True)
+def no_retry_wait(monkeypatch):
+    monkeypatch.setattr("app.integrations.yanz.client._RETRY_DELAYS", (0, 0, 0))
+
+
 @pytest.fixture
 def yanz():
     # Unreachable Redis -> exercises the local fallback without needing a server.

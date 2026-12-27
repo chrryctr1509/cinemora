@@ -8,15 +8,21 @@ export default defineNuxtConfig({
   typescript: { strict: true },
   // Dev server is reached through the Apache vhost, so its hostname must be allowed.
   vite: { server: { allowedHosts: ['cinemora.test', 'www.cinemora.test'] } },
+  // In Docker, /api is proxied to the backend so the browser only needs one origin.
+  routeRules: process.env.API_PROXY_TARGET
+    ? { '/api/**': { proxy: `${process.env.API_PROXY_TARGET}/api/**` } }
+    : {},
   runtimeConfig: {
     public: {
       apiBase: process.env.NUXT_PUBLIC_API_BASE || 'http://localhost:8000/api',
+      // True where the proxy asks for a login on anime playback: load the player only on click.
+      animePlayerLocked: false,
     },
   },
   app: {
     head: {
-      title: 'CINEMORA',
-      meta: [{ name: 'description', content: 'Discover movies and TV series with CINEMORA.' }],
+      title: 'GEFLIX',
+      meta: [{ name: 'description', content: 'Discover movies and TV series with GEFLIX.' }],
     },
   },
 })

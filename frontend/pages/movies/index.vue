@@ -1,13 +1,10 @@
 <script setup lang="ts">
-import type { FilmSummary } from '~/types/film'
-
 const tabs = [{ key: 'popular', label: 'Popular' }, { key: 'trending', label: 'Trending' }] as const
 const route = useRoute()
 const router = useRouter()
 const category = computed(() => tabs.find((t) => t.key === route.query.category)?.key ?? 'popular')
 
-const { items, pending, error, refresh } = useApiList<FilmSummary>('movies-list', () => `/movies/${category.value}`)
-useHead({ title: 'Movies — CINEMORA' })
+useHead({ title: 'Movies — GEFLIX' })
 </script>
 
 <template>
@@ -18,6 +15,6 @@ useHead({ title: 'Movies — CINEMORA' })
         {{ t.label }}
       </button>
     </div>
-    <MovieGrid class="mt-6" :items="items" :pending="pending" :error="error" empty-title="No movies found" @retry="refresh()" />
+    <FilmBrowser :key="category" class="mt-6" :path="`/movies/${category}`" empty-title="No movies found" />
   </div>
 </template>

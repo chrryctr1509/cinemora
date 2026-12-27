@@ -1,4 +1,5 @@
 import asyncio
+import time
 
 import httpx
 import pytest
@@ -100,6 +101,28 @@ def test_quota_exhausted_serves_stale_and_stops_calling(client, yanz):
 
 
 @respx.mock
+def test_stray_429_is_retried_and_does_not_block_others(client):
+    stray = httpx.Response(429, headers={"x-ratelimit-remaining": "594", "x-ratelimit-reset": "14"})
+    route = respx.get(f"{BASE}/populer").mock(side_effect=[stray, ok(items=[ITEM])])
+    assert client.get("/api/movies/popular").status_code == 200
+    assert route.call_count == 2
+
+    respx.get(f"{BASE}/detail").mock(return_value=stray)
+    assert client.get("/api/movies/7").status_code == 429
+    respx.get(f"{BASE}/trending").mock(return_value=ok(items=[ITEM]))
+    assert client.get("/api/movies/trending").status_code == 200
+
+
+@respx.mock
+def test_exhausted_minute_pauses_only_until_reset(client, yanz):
+    respx.get(f"{BASE}/detail").mock(return_value=httpx.Response(
+        429, headers={"x-ratelimit-remaining": "0", "x-ratelimit-reset": "14"}))
+    before = time.monotonic()
+    assert client.get("/api/movies/7").status_code == 429
+    assert 13 < yanz._client._limited_until - before < 16
+
+
+@respx.mock
 def test_simultaneous_requests_share_one_call(yanz):
     route = respx.get(f"{BASE}/trending").mock(return_value=ok(items=[ITEM]))
 
@@ -117,3 +140,95 @@ def test_simultaneous_requests_share_one_call(yanz):
 def test_invalid_params_rejected_before_yanz(client, url):
     r = client.get(url)
     assert r.status_code == 422 and r.json()["error"]["code"] == "VALIDATION_ERROR"
+
+
+@respx.mock
+def test_movie_player_returns_html_without_exposing_key(client):
+    route = respx.get(f"{BASE}/embed").mock(
+        return_value=httpx.Response(200, text="<html><body>player</body></html>",
+                                    headers={"content-type": "text/html; charset=utf-8"})
+    )
+    response = client.get("/api/movies/19995/player?server=vidsrc")
+    assert response.status_code == 200
+    assert "text/html" in response.headers["content-type"]
+    assert "player" in response.text
+    assert route.calls.last.request.url.params["id"] == "19995"
+    assert route.calls.last.request.url.params["tipe"] == "movie"
+    assert route.calls.last.request.url.params["server"] == "vidsrc"
+    assert route.calls.last.request.url.params["apikey"] == "yanz-key"
+
+
+@respx.mock
+def test_tv_player_forwards_episode_and_server(client):
+    route = respx.get(f"{BASE}/embed").mock(
+        return_value=httpx.Response(200, text="<html><body>episode</body></html>",
+                                    headers={"content-type": "text/html"})
+    )
+    response = client.get("/api/tv/82452/player?season=2&episode=4&server=embedmaster")
+    assert response.status_code == 200
+    params = route.calls.last.request.url.params
+    assert params["id"] == "82452"
+    assert params["tipe"] == "series"
+    assert params["season"] == "2"
+    assert params["episode"] == "4"
+    assert params["server"] == "embedmaster"
+    assert params["apikey"] == "yanz-key"
+
+
+def test_player_rejects_unknown_server(client):
+    response = client.get("/api/movies/19995/player?server=unknown")
+    assert response.status_code == 422
+
+
+@respx.mock
+def test_list_pages_extend_with_unseen_recommendations(client):
+    def film(i, **extra):
+        return {**ITEM, "id": str(i), "title": f"F{i}", **extra}
+
+    recs = {"1": [film(2), film(3)], "2": [film(3), film(4), film(5, poster=None)]}
+    respx.get(f"{BASE}/populer").mock(return_value=ok(items=[film(1), film(2)]))
+    route = respx.get(f"{BASE}/rekomendasi").mock(
+        side_effect=lambda req: ok(items=recs.get(req.url.params["id"], [])))
+
+    first = client.get("/api/movies/popular").json()
+    assert first["meta"] == {"page": 1, "has_more": True} and route.call_count == 0
+    second = client.get("/api/movies/popular?page=2").json()
+    assert [f["id"] for f in second["data"]] == [3, 4]  # no repeats, no posterless titles
+    last = client.get("/api/movies/popular?page=3").json()
+    assert last["data"] == [] and last["meta"]["has_more"] is False
+    assert route.call_count == 4  # one per title, earlier pages come from the cache
+    assert client.get("/api/movies/popular?page=0").status_code == 422
+
+
+@respx.mock
+@pytest.mark.parametrize("url,path", [
+    ("https://yanz.test/api/film/embed", "/api/movies/7/player?server=vidy"),
+    ("https://yanz.test/api/anime/embed", "/api/anime/episodes/a-1/player"),
+])
+def test_players_retry_a_busy_source(client, url, path):
+    busy = httpx.Response(429, headers={"x-ratelimit-remaining": "493", "x-ratelimit-reset": "3"})
+    page = httpx.Response(200, text="<html>ok</html>", headers={"content-type": "text/html"})
+    route = respx.get(url).mock(side_effect=[busy, busy, page])
+    assert client.get(path).status_code == 200
+    assert route.call_count == 3
+
+
+@respx.mock
+def test_bursts_are_spread_out(yanz):
+    running = peak = 0
+
+    async def answer(_):
+        nonlocal running, peak
+        running += 1
+        peak = max(peak, running)
+        await asyncio.sleep(0.05)
+        running -= 1
+        return ok(items=[ITEM])
+
+    respx.get(f"{BASE}/rekomendasi").mock(side_effect=answer)
+
+    async def run():
+        await asyncio.gather(*(yanz._client.get("/film/rekomendasi", {"id": i}) for i in range(20)))
+
+    asyncio.run(run())
+    assert peak == 6

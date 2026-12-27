@@ -10,6 +10,7 @@ from app.core.config import get_settings
 from app.core.database import engine
 from app.core.dependencies import close_yanz_service
 from app.core.exceptions import register_exception_handlers
+from app.modules.anime.controllers.anime_controller import router as anime_router
 from app.modules.library.controllers.library_controller import router as library_router
 from app.modules.movies.controllers.movie_controller import router as movies_router
 from app.modules.search.controllers.search_controller import router as search_router
@@ -29,6 +30,9 @@ def create_app() -> FastAPI:
         level=settings.log_level, format="%(asctime)s %(levelname)s %(name)s: %(message)s"
     )
 
+    # httpx logs full request URLs at INFO, which would write the Yanz API key to the logs.
+    logging.getLogger("httpx").setLevel(logging.WARNING)
+
     app = FastAPI(title=f"{settings.app_name} API", version="0.1.0", debug=settings.debug, lifespan=lifespan)
     app.add_middleware(
         CORSMiddleware,
@@ -39,7 +43,7 @@ def create_app() -> FastAPI:
     )
     register_exception_handlers(app)
 
-    for r in (movies_router, tv_router, search_router, library_router):
+    for r in (movies_router, tv_router, anime_router, search_router, library_router):
         app.include_router(r, prefix="/api")
 
     @app.get("/api/health", tags=["system"])

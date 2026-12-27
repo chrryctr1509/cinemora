@@ -22,8 +22,13 @@ class Source(BaseModel):
         return self
 
 
+class License(BaseModel):
+    name: str
+    url: str = Field(pattern=r"^https://")
+
+
 class CatalogEntry(BaseModel):
-    """A film in the free library, streamed from its official host."""
+    """A title that is legal to stream: Creative Commons or public domain, via its official host."""
 
     model_config = ConfigDict(extra="forbid")
 
@@ -31,6 +36,7 @@ class CatalogEntry(BaseModel):
     film_id: int
     title: str
     source: Source
+    license: License
     credit: str
     year: int
     overview: str
@@ -41,7 +47,7 @@ class CatalogEntry(BaseModel):
     def embed_url(self) -> str | None:
         """Iframe player (YouTube). None when we play the file ourselves."""
         if self.source.provider == "youtube":
-            return f"https://www.youtube-nocookie.com/embed/{self.source.id}?rel=0"
+            return f"https://www.youtube-nocookie.com/embed/{self.source.id}?rel=0&playsinline=1"
         return None
 
     @computed_field  # type: ignore[prop-decorator]

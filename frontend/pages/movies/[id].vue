@@ -10,7 +10,7 @@ if (!Number.isInteger(id) || id <= 0) throw createError({ statusCode: 404, statu
 const { data, error, refresh } = await useAsyncData(`movie-${id}`, async () => {
   const [detail, free] = await Promise.all([
     api.get<FilmDetail>(`/movies/${id}`),
-    api.get<LibraryItem>(`/library/by-film/${id}`).catch(() => null), // 404 = not in free library
+    api.get<LibraryItem>(`/library/by-film/${id}`).catch(() => null),
   ])
   return { movie: detail.data, free: free?.data ?? null }
 })
@@ -18,15 +18,20 @@ if (error.value && (error.value as { statusCode?: number }).statusCode === 404) 
   throw createError({ statusCode: 404, statusMessage: 'Movie not found', fatal: true })
 }
 const movie = computed(() => data.value?.movie)
-useHead(() => ({ title: movie.value ? `${movie.value.title} — CINEMORA` : 'CINEMORA' }))
+useHead(() => ({ title: movie.value ? `${movie.value.title} — GEFLIX` : 'GEFLIX' }))
 </script>
 
 <template>
   <div v-if="movie" class="pb-8">
+    <!-- Prefer the licensed full movie whenever the free library has it. -->
+    <WatchPlayer v-if="data?.free" class="mx-auto max-w-5xl px-4 py-6" :item="data.free" />
+    <FilmPlayer v-else kind="movie" :film-id="movie.id" :title="movie.title" />
     <FilmHeader :film="movie">
-      <NuxtLink v-if="data?.free" :to="`/watch/${data.free.slug}`" class="mt-5 inline-flex items-center gap-2 rounded-md bg-crimson-600 px-5 py-2.5 text-sm font-semibold transition hover:bg-crimson-500">
-        <Play class="h-4 w-4 fill-white" /> Watch free
-      </NuxtLink>
+      <div v-if="data?.free" class="mt-5 flex flex-wrap gap-3">
+        <NuxtLink :to="`/watch/${data.free.slug}`" class="inline-flex items-center gap-2 rounded-md border border-white/15 px-5 py-2.5 text-sm font-semibold transition hover:border-crimson-500">
+          <Play class="h-4 w-4" /> Watch free library
+        </NuxtLink>
+      </div>
     </FilmHeader>
     <MovieRow title="Recommendations" :path="`/movies/${movie.id}/recommendations`" />
   </div>

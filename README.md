@@ -37,9 +37,9 @@ uvicorn app.main:app --reload   # http://localhost:8000  (docs: /docs)
 
 Get a key at https://www.yanzapi.my.id/akun and put it in `backend/.env` as `YANZ_API_KEY`.
 
-The free plan allows **50 requests per day**. Responses are therefore cached for 12 hours
+Request limits depend on your Yanz plan (free: 50 per day, Bisnis: 600 per minute). Responses are cached for 12 hours
 (`YANZ_CACHE_TTL_SECONDS`), the cache survives restarts, and expired entries are served when the quota runs out.
-Only metadata is used; the player and embed links in Yanz responses are dropped.
+Metadata is cached, while playback HTML is fetched on demand through backend proxy routes. The browser never receives the Yanz API key.
 
 ### Frontend
 
@@ -67,8 +67,39 @@ cd frontend && npx vue-tsc --noEmit   # type check
 
 All responses use one envelope: `{ "success", "message", "data", "meta" }`, or on failure `{ "success": false, "message", "error": { "code" } }`.
 
-Main routes under `/api`: `movies/{trending,popular}`, `movies/{id}[/recommendations]`, `tv/popular`, `tv/{id}[/recommendations|/seasons/{n}]`, `search`, `library`, `health`.
+Main routes under `/api`: `movies/{trending,popular}`, `movies/{id}[/recommendations|/player]`, `tv/popular`, `tv/{id}[/recommendations|/seasons/{n}|/player]`, `anime/{home,latest,search}`, `anime/titles/{slug}`, `search`, `library`, `health`. Player routes return HTML and are intended for iframe use. Movie playback accepts `server=vidy|embedmaster|vidsrc|vidlink`; TV playback also accepts `season` and `episode`.
 
-## Data
+## License / data
 
-TMDB data and images remain property of their owners and are subject to the TMDB terms of use.
+Application code: personal learning project. TMDB data and images remain property of their owners and are subject to the TMDB terms of use.
+
+
+## Yanz playback
+
+Movie detail pages include **Watch with Yanz**. TV detail pages load seasons on demand; choose an episode to open the embedded player. The player server can be switched between Vidy, EmbedMaster, VidSrc, and VidLink.
+
+Playback is proxied through the backend:
+
+- `GET /api/movies/{movie_id}/player?server=vidy`
+- `GET /api/tv/{series_id}/player?season=1&episode=1&server=vidy`
+
+These routes return `text/html` for iframe display. The backend sends the Yanz API key to Yanz as a query parameter; the key is not placed in the browser iframe URL. Player availability, subtitles, and advertising are controlled by the third-party provider. Use only content you are authorized to access or distribute.
+
+
+## Anime
+
+The **Anime** menu (`/anime`) offers featured sections, latest releases, search and detail pages. It is a catalog only: the anime streams offered by Yanz come from a fan-sub site without documented distribution rights, so player and download links are dropped in `backend/app/integrations/yanz/anime.py`. Detail pages link to a title search on official services instead.
+
+
+## Anime episode player
+
+Anime detail responses include each episode's `slug` when the upstream API provides it.
+The frontend renders a player and episode selector on `/anime/{slug}`. The iframe points to
+the backend proxy route:
+
+`GET /api/anime/episodes/{episode_slug}/player?server=1`
+
+The backend requests Yanz `/anime/embed` and keeps `YANZ_API_KEY` server-side. Configure
+`YANZ_API_KEY` in the backend environment; do not put the key in frontend environment
+variables or browser URLs. The upstream embed server accepts numeric server IDs starting
+at 1; the frontend currently exposes servers 1–3.

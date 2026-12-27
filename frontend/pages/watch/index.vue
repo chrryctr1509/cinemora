@@ -4,13 +4,16 @@ import type { LibraryItem } from '~/types/film'
 const api = useApi()
 const { data, pending, error, refresh } = await useAsyncData('library', () => api.get<LibraryItem[]>('/library'))
 const items = computed(() => data.value?.data ?? [])
-useHead({ title: 'Free to Watch — CINEMORA' })
+useHead({ title: 'Free to Watch — GEFLIX' })
 </script>
 
 <template>
   <div class="mx-auto max-w-7xl px-4 py-8">
     <h1 class="text-3xl font-bold">Free to Watch</h1>
-    <p class="mt-2 max-w-2xl text-sm text-zinc-400">Open movies and classics you can watch in full.</p>
+    <p class="mt-2 max-w-2xl text-sm text-zinc-400">
+      Films you can legally watch in full: open movies released under Creative Commons licenses
+      and classics in the public domain.
+    </p>
 
     <div class="mt-6">
       <ErrorState v-if="error" :message="errorMessage(error)" @retry="refresh()" />

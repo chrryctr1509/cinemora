@@ -53,13 +53,15 @@ import WatchCard from '~/components/movies/WatchCard.vue'
 describe('WatchCard', () => {
   const item = {
     slug: 'sintel', film_id: 45745, year: 2010, overview: 'o', poster_path: '/s.jpg', title: 'Sintel', embed_url: 'https://x', media_url: null, source_url: 'https://y', credit: 'c',
+    license: { name: 'CC BY 3.0', url: 'https://creativecommons.org/licenses/by/3.0/' },
     source: { provider: 'youtube' as const, id: 'abc', file: null },
   }
-  it('links to the player, shows the year', () => {
+  it('links to the player, shows license and year', () => {
     const w = mount(WatchCard, { props: { item }, global: { stubs: { NuxtLink } } })
     expect(w.find('a').attributes('href')).toBe('/watch/sintel')
     expect(w.text()).toContain('Sintel')
     expect(w.text()).toContain('2010')
+    expect(w.text()).toContain('CC BY 3.0')
     expect(w.text()).toContain('Free')
   })
   it('still renders without a poster', () => {

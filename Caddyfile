@@ -1,0 +1,20 @@
+geflix.my.id {
+	encode gzip
+	# Public-domain films, stored in ./media on the host.
+	handle_path /media/* {
+		root * /srv/media
+		file_server
+	}
+	handle {
+		reverse_proxy frontend:3000
+	}
+}
+
+www.geflix.my.id {
+	redir https://geflix.my.id{uri} permanent
+}
+
+# Visits by bare IP go to the domain.
+http:// {
+	redir https://geflix.my.id{uri}
+}

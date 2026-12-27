@@ -26,7 +26,7 @@ watch(error, (e) => { if (e && q.value) toast.error(errorMessage(e)) })
 const types = [{ key: '', label: 'All' }, { key: 'movie', label: 'Movies' }, { key: 'tv', label: 'TV Series' }] as const
 const type = ref<(typeof types)[number]['key']>('')
 const results = computed(() => (type.value ? items.value.filter((i) => i.type === type.value) : items.value))
-useHead(() => ({ title: q.value ? `${q.value} — Search — CINEMORA` : 'Search — CINEMORA' }))
+useHead(() => ({ title: q.value ? `${q.value} — Search — GEFLIX` : 'Search — GEFLIX' }))
 </script>
 
 <template>
@@ -37,7 +37,7 @@ useHead(() => ({ title: q.value ? `${q.value} — Search — CINEMORA` : 'Search
       <button type="submit" class="rounded-lg bg-crimson-600 px-5 text-sm font-semibold transition hover:bg-crimson-500">Search</button>
     </form>
 
-    <EmptyState v-if="!q" class="mt-6" title="Search CINEMORA" description="Type a title, then press Enter." />
+    <EmptyState v-if="!q" class="mt-6" title="Search GEFLIX" description="Type a title, then press Enter." />
     <template v-else>
       <div class="mt-4 flex flex-wrap gap-2">
         <button v-for="t in types" :key="t.key" type="button" :aria-pressed="type === t.key" class="rounded-full border px-4 py-1.5 text-sm transition" :class="type === t.key ? 'border-crimson-500 bg-crimson-600' : 'border-white/10 hover:border-crimson-500'" @click="type = t.key">{{ t.label }}</button>

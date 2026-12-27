@@ -32,5 +32,6 @@ export interface LibraryItem {
   media_url: string | null
   source_url: string
   credit: string
+  license: { name: string; url: string }
   source: { provider: 'youtube' | 'archive'; id: string; file: string | null }
 }

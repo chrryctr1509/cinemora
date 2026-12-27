@@ -11,13 +11,13 @@ if (error.value && (error.value as { statusCode?: number }).statusCode === 404) 
   throw createError({ statusCode: 404, statusMessage: 'Series not found', fatal: true })
 }
 const show = computed(() => data.value?.data)
-useHead(() => ({ title: show.value ? `${show.value.title} — CINEMORA` : 'CINEMORA' }))
+useHead(() => ({ title: show.value ? `${show.value.title} — GEFLIX` : 'GEFLIX' }))
 </script>
 
 <template>
   <div v-if="show" class="pb-8">
+    <SeasonList v-if="show.total_seasons" :series-id="show.id" :total="show.total_seasons" :title="show.title" />
     <FilmHeader :film="show" />
-    <SeasonList v-if="show.total_seasons" :series-id="show.id" :total="show.total_seasons" />
     <MovieRow title="Recommendations" :path="`/tv/${show.id}/recommendations`" />
   </div>
   <div v-else class="mx-auto max-w-7xl px-4 py-16"><ErrorState :message="errorMessage(error)" @retry="refresh()" /></div>

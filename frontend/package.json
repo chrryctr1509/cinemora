@@ -13,6 +13,7 @@
   "dependencies": {
     "@pinia/nuxt": "^0.5.5",
     "@vueuse/nuxt": "^11.0.0",
+    "hls.js": "^1.7.5",
     "lucide-vue-next": "^0.460.0",
     "nuxt": "^3.14.0",
     "pinia": "^2.2.6",

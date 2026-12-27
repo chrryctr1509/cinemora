@@ -7,6 +7,10 @@
       "provider": "youtube",
       "id": "aqz-KE-bpKQ"
     },
+    "license": {
+      "name": "CC BY 3.0",
+      "url": "https://creativecommons.org/licenses/by/3.0/"
+    },
     "credit": "(c) Blender Foundation | peach.blender.org",
     "year": 2008,
     "overview": "Follow a day of the life of Big Buck Bunny when he meets three bullying rodents: Frank, Rinky, and Gamera. The rodents amuse themselves by harassing helpless creatures by throwing fruits, nuts and rocks at them. After the deaths of two of Bunny's favorite butterflies, and an offensive attack on Bunny himself, Bunny sets aside his gentle nature and orchestrates a complex plan for revenge.",
@@ -19,6 +23,10 @@
     "source": {
       "provider": "youtube",
       "id": "eRsGyueVLvQ"
+    },
+    "license": {
+      "name": "CC BY 3.0",
+      "url": "https://creativecommons.org/licenses/by/3.0/"
     },
     "credit": "(c) Blender Foundation | durian.blender.org",
     "year": 2010,
@@ -33,6 +41,10 @@
       "provider": "youtube",
       "id": "R6MlUcmOul8"
     },
+    "license": {
+      "name": "CC BY 3.0",
+      "url": "https://creativecommons.org/licenses/by/3.0/"
+    },
     "credit": "(c) Blender Foundation | mango.blender.org",
     "year": 2012,
     "overview": "The film’s premise is about a group of warriors and scientists, who gathered at the “Oude Kerk” in Amsterdam to stage a crucial event from the past, in a desperate attempt to rescue the world from destructive robots.",
@@ -46,9 +58,13 @@
       "provider": "youtube",
       "id": "TLkA0RELQ1g"
     },
+    "license": {
+      "name": "CC BY 2.5",
+      "url": "https://creativecommons.org/licenses/by/2.5/"
+    },
     "credit": "(c) Blender Foundation | orange.blender.org",
     "year": 2006,
-    "overview": "Elephants Dream is the story of two strange characters exploring a capricious and seemingly infinite machine. The elder, Proog, acts as a tour-guide and protector, happily showing off the sights and dangers of the machine to his initially curious but increasingly skeptical protege Emo. As their journey unfolds we discover signs that the machine is not all Proog thinks it is, and his guiding takes on a more desperate aspect.  Elephants Dream is a story about communication and fiction, made purposefully open-ended as the world’s first 3D animated “Open movie”.",
+    "overview": "Elephants Dream is the story of two strange characters exploring a capricious and seemingly infinite machine. The elder, Proog, acts as a tour-guide and protector, happily showing off the sights and dangers of the machine to his initially curious but increasingly skeptical protege Emo. As their journey unfolds we discover signs that the machine is not all Proog thinks it is, and his guiding takes on a more desperate aspect.  Elephants Dream is a story about communication and fiction, made purposefully open-ended as the world’s first 3D animated “Open movie”. The film itself is released under the Creative Commons license, along with the entirety of the production files used to make it (roughly 7 Gigabytes of data). The software used to make the movie is the free/open source animation suite Blender along with other open source software, thus allowing the movie to be remade, remixed and re-purposed with only a computer and the data on the DVD or download.",
     "poster_path": "/9zROtU9TkpZQrOuEaMAp68FOWLK.jpg"
   },
   {
@@ -59,6 +75,10 @@
       "provider": "archive",
       "id": "NightOfTheLivingDead1968-Restored",
       "file": "Notld1968Restoration-desktop_512kb.mp4"
+    },
+    "license": {
+      "name": "Public Domain Mark 1.0",
+      "url": "https://creativecommons.org/publicdomain/mark/1.0/"
     },
     "credit": "Hosted by the Internet Archive",
     "year": 1968,
@@ -74,6 +94,10 @@
       "id": "nosferatu-1922_202504",
       "file": "Nosferatu (1922).mp4"
     },
+    "license": {
+      "name": "Public Domain Mark 1.0",
+      "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
     "credit": "Hosted by the Internet Archive",
     "year": 1922,
     "overview": "The mysterious Count Orlok summons a happily married real estate agent to his castle, located up in the Transylvanian mountains, to finalise a terrifying deal.",
@@ -87,6 +111,10 @@
       "provider": "archive",
       "id": "TheGeneral1926",
       "file": "The_General_1926_720p_512kb.mp4"
+    },
+    "license": {
+      "name": "Public Domain Mark 1.0",
+      "url": "https://creativecommons.org/publicdomain/mark/1.0/"
     },
     "credit": "Hosted by the Internet Archive",
     "year": 1926,
